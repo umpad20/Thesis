@@ -29,6 +29,7 @@ import {
   StudentAvatar,
   AVAILABLE_KID_AVATARS,
 } from "@/components/student-avatar";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   fetchStudentStats,
   fetchStudentNotifications,
@@ -41,7 +42,7 @@ const AVATAR_OPTIONS = AVAILABLE_KID_AVATARS;
 
 const DEFAULT_STUDENT: UserProfile = {
   id: "00000000-0000-0000-0000-000000000001",
-  email: "student@pvces.edu.ph",
+  email: "student@gmail.com",
   fullName: "Student",
   role: "student",
   section: "Unassigned",
@@ -386,6 +387,9 @@ export function DashboardHeader() {
             <Award className="w-4 h-4 text-amber-600" />
             <span className="text-xs font-black tracking-tight">{liveXp} XP</span>
           </div>
+
+          {/* Dark / Light Mode Toggle */}
+          <ThemeToggle variant="student" />
 
           {/* Notification Bell Dropdown */}
           <div ref={notifsContainerRef} className="relative">

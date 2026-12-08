@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { TeacherDashboardSkeleton } from "@/components/page-skeletons";
 import { fetchClassRosterReports, type TeacherReportRow } from "@/utils/supabase-queries";
 import { fetchTeacherSectionsFromSupabase, getCurrentUser } from "@/utils/auth-helpers";
+import { compareNamesAlphabetical } from "@/utils/excel-roster-parser";
 
 interface ProcessedReportItem extends TeacherReportRow {
   compScore: number;
@@ -61,33 +62,35 @@ export default function TeacherReportsPage() {
     return <TeacherDashboardSkeleton />;
   }
 
-  // ── 1. Process Individual Student Grade 3 Reading Data ────────────────────
-  const processedData: ProcessedReportItem[] = reports.map((s) => {
-    const compScore = parseFloat(s.comprehensionPct.replace("%", "")) || 0;
+  // ── 1. Process Individual Student Grade 3 Reading Data (Sorted A–Z) ───────
+  const processedData: ProcessedReportItem[] = reports
+    .map((s) => {
+      const compScore = parseFloat(s.comprehensionPct.replace("%", "")) || 0;
 
-    let performanceTier: "Mastering" | "On Track" | "Needs Support" = "On Track";
-    if (compScore >= 85) {
-      performanceTier = "Mastering";
-    } else if (compScore >= 70) {
-      performanceTier = "On Track";
-    } else {
-      performanceTier = "Needs Support";
-    }
+      let performanceTier: "Mastering" | "On Track" | "Needs Support" = "On Track";
+      if (compScore >= 85) {
+        performanceTier = "Mastering";
+      } else if (compScore >= 70) {
+        performanceTier = "On Track";
+      } else {
+        performanceTier = "Needs Support";
+      }
 
-    let actionRemark = "Continue Guided Practice";
-    if (performanceTier === "Mastering") {
-      actionRemark = s.isAllStagesCompleted ? "Mastered · Ready for Advancement" : "On Track · Independent Practice";
-    } else if (performanceTier === "Needs Support") {
-      actionRemark = "Priority Guided Remediation";
-    }
+      let actionRemark = "Continue Guided Practice";
+      if (performanceTier === "Mastering") {
+        actionRemark = s.isAllStagesCompleted ? "Mastered · Ready for Advancement" : "On Track · Independent Practice";
+      } else if (performanceTier === "Needs Support") {
+        actionRemark = "Priority Guided Remediation";
+      }
 
-    return {
-      ...s,
-      compScore,
-      performanceTier,
-      actionRemark,
-    };
-  });
+      return {
+        ...s,
+        compScore,
+        performanceTier,
+        actionRemark,
+      };
+    })
+    .sort((a, b) => compareNamesAlphabetical(a.name, b.name));
 
   // ── 2. Aggregations & Performance Metrics ────────────────────────────────
   const totalPupils = processedData.length;
@@ -216,7 +219,7 @@ export default function TeacherReportsPage() {
       )
       .join("\n");
 
-    const blob = new Blob([headers + rows], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["\uFEFF" + headers + rows], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.setAttribute("href", url);

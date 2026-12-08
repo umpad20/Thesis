@@ -12,14 +12,17 @@ import {
   Settings,
   LogOut,
   ShieldCheck,
+  KeyRound,
 } from "lucide-react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   getCurrentUser,
   signOutUser,
   updateUserAvatar,
   fetchStudentsFromSupabase,
+  fetchPasswordHelpRequests,
   UserProfile,
 } from "@/utils/auth-helpers";
 import {
@@ -32,7 +35,7 @@ const TEACHER_AVATARS = ["👩‍🏫", "👨‍🏫", "🦉", "📚", "🎓", "
 
 const DEFAULT_TEACHER: UserProfile = {
   id: "00000000-0000-0000-0000-000000000002",
-  email: "teacher@pvces.edu.ph",
+  email: "teacher@gmail.com",
   fullName: "Teacher",
   role: "teacher",
   section: "Grade 3 Faculty",
@@ -51,7 +54,16 @@ export function TeacherHeader() {
 
   // Notification State
   const [isNotifsOpen, setIsNotifsOpen] = useState(false);
-  const [hasUnread, setHasUnread] = useState(true);
+  const [hasUnread, setHasUnread] = useState(false);
+  const [passwordHelpRequests, setPasswordHelpRequests] = useState<
+    Array<{
+      studentId: string;
+      studentName: string;
+      email: string;
+      section: string;
+      requestedAt: string;
+    }>
+  >([]);
   const notifsContainerRef = useRef<HTMLDivElement>(null);
 
   // Profile Dropdown State
@@ -66,32 +78,55 @@ export function TeacherHeader() {
       const user = getCurrentUser() || DEFAULT_TEACHER;
       setCurrentUser(user);
 
-      const [liveStudents, liveLessons, liveBadges] = await Promise.all([
+      const [liveStudents, liveLessons, liveBadges, helpReqs] = await Promise.all([
         fetchStudentsFromSupabase(undefined, user.id),
         fetchAllLessons(),
         fetchBadgesFromSupabase(),
+        fetchPasswordHelpRequests(user.id),
       ]);
 
       setStudents(liveStudents || []);
       setLessons(liveLessons || []);
       setBadges(liveBadges || []);
+      setPasswordHelpRequests(helpReqs || []);
+      if (helpReqs && helpReqs.length > 0) {
+        setHasUnread(true);
+      }
     }
 
     loadData();
+
+    const refreshHelpRequests = () => {
+      const user = getCurrentUser();
+      if (user?.id) {
+        fetchPasswordHelpRequests(user.id).then((reqs) => {
+          setPasswordHelpRequests(reqs || []);
+          if (reqs && reqs.length > 0) {
+            setHasUnread(true);
+          }
+        });
+      }
+    };
 
     const handleStorageChange = () => {
       const user = getCurrentUser();
       if (user) {
         setCurrentUser(user);
         fetchStudentsFromSupabase(undefined, user.id).then((st) => setStudents(st || []));
+        refreshHelpRequests();
       }
     };
 
+    const pollInterval = setInterval(refreshHelpRequests, 15000);
+
     window.addEventListener("storage", handleStorageChange);
     window.addEventListener("focus", handleStorageChange);
+    window.addEventListener("passwordHelpUpdated", refreshHelpRequests);
     return () => {
+      clearInterval(pollInterval);
       window.removeEventListener("storage", handleStorageChange);
       window.removeEventListener("focus", handleStorageChange);
+      window.removeEventListener("passwordHelpUpdated", refreshHelpRequests);
     };
   }, []);
 
@@ -188,24 +223,33 @@ export function TeacherHeader() {
         </div>
       </div>
 
-      {/* ── Right: Notification Center & Faculty Profile ── */}
+      {/* ── Right: Dark Mode, Notification Center & Faculty Profile ── */}
       <div className="flex items-center gap-2.5 sm:gap-3">
+        <ThemeToggle variant="teacher" />
 
         {/* Notification Bell Dropdown */}
         <div ref={notifsContainerRef} className="relative">
-          <button
+            <button
             type="button"
             onClick={() => {
               setIsNotifsOpen(!isNotifsOpen);
               setHasUnread(false);
             }}
             aria-label="View Notifications"
-            className="h-9 w-9 relative rounded-xl text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200/80 transition-colors cursor-pointer flex items-center justify-center shadow-2xs"
+            className={`h-9 w-9 relative rounded-xl border transition-colors cursor-pointer flex items-center justify-center shadow-2xs ${
+              passwordHelpRequests.length > 0
+                ? "text-amber-700 bg-amber-50 hover:bg-amber-100 border-amber-300"
+                : "text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border-slate-200/80"
+            }`}
           >
             <Bell className="w-4 h-4" />
-            {hasUnread && (
+            {passwordHelpRequests.length > 0 ? (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center ring-2 ring-white animate-pulse">
+                {passwordHelpRequests.length}
+              </span>
+            ) : hasUnread ? (
               <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-600 ring-2 ring-white animate-pulse" />
-            )}
+            ) : null}
           </button>
 
           {isNotifsOpen && (
@@ -224,7 +268,45 @@ export function TeacherHeader() {
                 </button>
               </div>
 
-              <div className="p-2 divide-y divide-slate-100 max-h-72 overflow-y-auto">
+              <div className="p-2 divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                {passwordHelpRequests.map((req) => (
+                  <button
+                    key={req.studentId}
+                    type="button"
+                    onClick={() => {
+                      setIsNotifsOpen(false);
+                      if (pathname === "/teacher/students") {
+                        window.dispatchEvent(
+                          new CustomEvent("openStudentPasswordReset", {
+                            detail: { studentId: req.studentId },
+                          })
+                        );
+                      } else {
+                        router.push(
+                          `/teacher/students?resetStudentId=${encodeURIComponent(req.studentId)}`
+                        );
+                      }
+                    }}
+                    className="w-full text-left p-2.5 mb-1.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 transition-colors space-y-1 cursor-pointer block"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-black text-amber-950 flex items-center gap-1.5">
+                        <KeyRound className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                        <span>Password Help Needed</span>
+                      </span>
+                      <span className="text-[9px] font-black text-white bg-rose-600 px-1.5 py-0.5 rounded">
+                        Action
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-amber-900 leading-snug">
+                      <strong>{req.studentName}</strong> ({req.section}) forgot their password.
+                    </p>
+                    <span className="text-[10px] font-bold text-blue-600 block">
+                      Click to reset password →
+                    </span>
+                  </button>
+                ))}
+
                 {notificationsList.map((n) => (
                   <div key={n.id} className="p-2.5 hover:bg-slate-50/80 rounded-xl transition-colors space-y-0.5">
                     <div className="flex items-center justify-between">

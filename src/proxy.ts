@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isArchivedSection } from "@/utils/student-archive";
 
 /**
  * Route-protection middleware.
@@ -66,10 +67,10 @@ export async function proxy(request: NextRequest) {
       return redirectTo("/login");
     }
 
-    // Fetch role from profiles table
+    // Fetch role and section from profiles table
     const { data: profile } = await supabase
       .from("profiles")
-      .select("role")
+      .select("role, section")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -78,6 +79,11 @@ export async function proxy(request: NextRequest) {
     if (role !== "student") {
       // Logged-in teacher trying to access student area → send to teacher dashboard
       return redirectTo("/teacher");
+    }
+
+    if (isArchivedSection(profile?.section)) {
+      await supabase.auth.signOut();
+      return redirectTo("/login");
     }
   }
 

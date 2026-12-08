@@ -16,6 +16,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { authenticateSignUp } from "@/utils/auth-helpers";
 
 export default function SignUpPage() {
@@ -83,7 +84,10 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 border-t-2 border-blue-600">
+    <div className="min-h-screen bg-white flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 border-t-2 border-blue-600 relative">
+      <div className="fixed top-4 right-4 z-50">
+        <ThemeToggle variant="floating" />
+      </div>
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         {/* Brand Logo */}
         <div className="flex justify-center">
@@ -240,8 +244,8 @@ export default function SignUpPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={
                       role === "student"
-                        ? "e.g. maria@pvces.edu.ph"
-                        : "e.g. jreyes@pvces.edu.ph"
+                        ? "e.g. maria.santos@gmail.com"
+                        : "e.g. teacher.reyes@gmail.com"
                     }
                     className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
                   />

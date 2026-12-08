@@ -33,7 +33,7 @@ import {
 } from "@/utils/supabase-queries";
 import { fetchTeacherSectionsFromSupabase, getCurrentUser } from "@/utils/auth-helpers";
 import { createClient } from "@/utils/supabase/client";
-import { StorybookMapSkeleton } from "@/components/page-skeletons";
+import { StorybookMapSkeleton, CompactListSkeleton } from "@/components/page-skeletons";
 import type { Badge, BadgeType, MedalType, Lesson, LessonPage } from "@/lib/types";
 
 interface StageLessonWithQuiz {
@@ -470,7 +470,7 @@ export default function TeacherBadgesPage() {
             {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-4 flex-1">
               {inspectLoading ? (
-                <div className="py-12 text-center text-slate-400 text-xs">Loading curriculum details...</div>
+                <CompactListSkeleton rows={3} />
               ) : inspectTab === "stories" ? (
                 <div className="space-y-4">
                   {inspectLessons.map((l, idx) => (

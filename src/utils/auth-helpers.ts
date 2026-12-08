@@ -1,4 +1,5 @@
 import { createClient } from "@/utils/supabase/client";
+import { isArchivedSection } from "@/utils/student-archive";
 import type { EnrolledStudent, StudentEnrollmentInput } from "@/lib/types";
 
 export interface UserProfile {
@@ -124,16 +125,83 @@ export async function addTeacherSection(newSection: string, teacherId?: string):
 }
 
 /**
+ * Rename an existing teacher section in Supabase and update local cache.
+ */
+export async function renameTeacherSection(
+  oldSectionName: string,
+  newSectionName: string,
+  teacherId?: string
+): Promise<{ success: boolean; sections: string[]; error?: string }> {
+  const cleanOld = oldSectionName.trim();
+  const cleanNew = newSectionName.trim();
+  if (!cleanOld || !cleanNew) {
+    return { success: false, sections: getTeacherSections(), error: "Section name cannot be empty." };
+  }
+
+  try {
+    const res = await fetch("/api/teacher/sections", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        oldSectionName: cleanOld,
+        newSectionName: cleanNew,
+        teacherId,
+      }),
+    });
+
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      return {
+        success: false,
+        sections: getTeacherSections(),
+        error: data.error || "Failed to rename section.",
+      };
+    }
+
+    const updatedSections: string[] = Array.isArray(data.sections)
+      ? data.sections
+      : getTeacherSections().map((s) => (s.toLowerCase() === cleanOld.toLowerCase() ? cleanNew : s));
+
+    if (typeof window !== "undefined") {
+      localStorage.setItem(TEACHER_SECTIONS_KEY, JSON.stringify(updatedSections));
+      try {
+        const cachedStudents = getEnrolledStudents();
+        if (cachedStudents.length > 0) {
+          const renamedStudents = cachedStudents.map((st) =>
+            st.section?.trim().toLowerCase() === cleanOld.toLowerCase()
+              ? { ...st, section: cleanNew }
+              : st
+          );
+          localStorage.setItem(ENROLLED_STUDENTS_KEY, JSON.stringify(renamedStudents));
+        }
+      } catch {
+        // ignore cache sync errors
+      }
+    }
+
+    return { success: true, sections: updatedSections };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      sections: getTeacherSections(),
+      error: err instanceof Error ? err.message : "Network error while renaming section.",
+    };
+  }
+}
+
+/**
  * Retrieve students directly from Supabase scoped to teacher.
  */
 export async function fetchStudentsFromSupabase(
   section?: string,
-  teacherId?: string
+  teacherId?: string,
+  options?: { includeArchived?: boolean }
 ): Promise<EnrolledStudent[]> {
   try {
     const params = new URLSearchParams();
     if (section && section !== "all") params.set("section", section);
     if (teacherId) params.set("teacherId", teacherId);
+    if (options?.includeArchived) params.set("includeArchived", "true");
 
     const queryString = params.toString();
     const url = queryString ? `/api/teacher/students?${queryString}` : "/api/teacher/students";
@@ -148,6 +216,151 @@ export async function fetchStudentsFromSupabase(
     // fallback
   }
   return getEnrolledStudents();
+}
+
+/**
+ * Archive or restore a student account in Supabase.
+ */
+export async function updateStudentArchiveStatus(
+  studentId: string,
+  action: "archive" | "restore"
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch("/api/teacher/students", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ studentId, action }),
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      return { success: false, error: data.error || `Failed to ${action} student.` };
+    }
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : `Failed to ${action} student.`,
+    };
+  }
+}
+
+/**
+ * Permanently delete an archived student account and their associated learning data.
+ */
+export async function deleteStudentAccount(
+  studentId: string
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch(
+      `/api/teacher/students?studentId=${encodeURIComponent(studentId)}`,
+      { method: "DELETE" }
+    );
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      return { success: false, error: data.error || "Failed to delete student." };
+    }
+    if (typeof window !== "undefined") {
+      try {
+        const cached = getEnrolledStudents().filter(
+          (s) => s.supabaseUserId !== studentId && s.id !== studentId
+        );
+        localStorage.setItem(ENROLLED_STUDENTS_KEY, JSON.stringify(cached));
+      } catch {
+        // ignore
+      }
+    }
+    return { success: true };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to delete student.",
+    };
+  }
+}
+
+/**
+ * Teacher-assisted one-click password reset for a student account.
+ */
+export async function resetStudentPassword(
+  studentId: string,
+  newPassword: string
+): Promise<{
+  success: boolean;
+  email?: string;
+  temporaryPassword?: string;
+  error?: string;
+}> {
+  try {
+    const res = await fetch("/api/teacher/students/reset-password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ studentId, newPassword }),
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      return { success: false, error: data.error || "Failed to reset student password." };
+    }
+    return {
+      success: true,
+      email: data.email,
+      temporaryPassword: data.temporaryPassword,
+    };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Network error while resetting password.",
+    };
+  }
+}
+
+/**
+ * Student-side login help request (notifies the assigned teacher in Student Records).
+ */
+export async function requestStudentPasswordHelp(
+  identifier: string
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  try {
+    const res = await fetch("/api/auth/forgot-password-help", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ identifier }),
+    });
+    const data = await res.json();
+    if (!res.ok || data.error) {
+      return { success: false, error: data.error || "Could not send help request." };
+    }
+    return { success: true, message: data.message };
+  } catch {
+    return {
+      success: false,
+      error: "Connection error. Please tell your teacher directly for help.",
+    };
+  }
+}
+
+/**
+ * Fetch unresolved student password help requests for a teacher.
+ */
+export async function fetchPasswordHelpRequests(teacherId?: string): Promise<
+  Array<{
+    studentId: string;
+    studentName: string;
+    email: string;
+    section: string;
+    requestedAt: string;
+  }>
+> {
+  try {
+    const url = teacherId
+      ? `/api/auth/forgot-password-help?teacherId=${encodeURIComponent(teacherId)}`
+      : "/api/auth/forgot-password-help";
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data.requests) ? data.requests : [];
+  } catch {
+    return [];
+  }
 }
 
 /**
@@ -266,6 +479,18 @@ export async function authenticateSignIn(
       .select("*")
       .eq("id", authData.user.id)
       .maybeSingle();
+
+    if (isArchivedSection(profile?.section)) {
+      try {
+        await supabase.auth.signOut();
+      } catch {
+        // ignore
+      }
+      return {
+        success: false,
+        message: "This student account has been archived by your teacher. Please contact your teacher for assistance.",
+      };
+    }
 
     const userProfile: UserProfile = {
       id: authData.user.id,

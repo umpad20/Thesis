@@ -87,6 +87,7 @@ export interface EnrolledStudent {
   totalXp?: number;
   streakDays?: number;
   isAllStagesCompleted?: boolean;
+  isArchived?: boolean;
 }
 
 export interface SentenceVisualCue {

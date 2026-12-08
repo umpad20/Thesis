@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { StudentAvatar } from "@/components/student-avatar";
 import { Progress } from "@/components/ui/progress";
+import { CompactListSkeleton } from "@/components/page-skeletons";
 import {
   fetchStudentDetailedQuizAttempts,
   type StudentDetailedQuizAttempt,
@@ -368,9 +369,7 @@ export function StudentRecordModal({
 
           <div className="border border-slate-200/80 rounded-xl overflow-hidden max-h-80 overflow-y-auto">
             {loadingAttempts ? (
-              <div className="py-8 text-center text-xs text-slate-400">
-                Loading quiz attempt history...
-              </div>
+              <CompactListSkeleton rows={3} />
             ) : attempts.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-400 space-y-1">
                 <FileText className="w-5 h-5 text-slate-300 mx-auto" />

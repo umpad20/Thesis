@@ -1,5 +1,6 @@
 import { createClient } from "@/utils/supabase/client";
 import { parseQuizQuestion, parseQuestionChoice } from "@/utils/quiz-helpers";
+import { isArchivedSection } from "@/utils/student-archive";
 import type {
   Badge,
   StudentBadgeProgress,
@@ -1142,7 +1143,11 @@ export async function fetchClassRosterReports(
     if (!rawProfiles || rawProfiles.length === 0) return [];
 
     const profiles = rawProfiles.filter(
-      (p) => p.section && p.section !== "Unassigned" && p.section.toLowerCase() !== "unassigned"
+      (p) =>
+        p.section &&
+        p.section !== "Unassigned" &&
+        p.section.toLowerCase() !== "unassigned" &&
+        !isArchivedSection(p.section)
     );
 
     if (profiles.length === 0) return [];
@@ -1322,13 +1327,14 @@ export async function fetchMasteryStageDistribution(
       profQuery = profQuery.eq("section", section);
     }
 
-    const { data: profiles } = await profQuery;
-    const totalStudents = profiles?.length || 0;
+    const { data: rawProfiles } = await profQuery;
+    const profiles = (rawProfiles || []).filter((p) => !isArchivedSection(p.section));
+    const totalStudents = profiles.length;
     if (totalStudents === 0) {
       return { starCount: 0, starPct: 0, ribbonCount: 0, ribbonPct: 0, medalCount: 0, medalPct: 0, totalStudents: 0 };
     }
 
-    const studentIds = profiles!.map((p) => p.id);
+    const studentIds = profiles.map((p) => p.id);
     const { data: badges } = await supabase.from("badges").select("badge_id, badge_type");
     const badgeTypeMap = new Map((badges || []).map((b) => [b.badge_id, b.badge_type]));
 
@@ -1401,8 +1407,9 @@ export async function fetchClassroomLeaderboard(
       query = query.eq("section", section);
     }
 
-    const { data: profiles, error } = await query;
-    if (error || !profiles || profiles.length === 0) {
+    const { data: rawProfiles, error } = await query;
+    const profiles = (rawProfiles || []).filter((p) => !isArchivedSection(p.section));
+    if (error || profiles.length === 0) {
       return [];
     }
 
@@ -1546,8 +1553,9 @@ export async function fetchTeacherInterventionRadar(
       profQuery = profQuery.eq("section", section);
     }
 
-    const { data: profiles, error } = await profQuery;
-    if (error || !profiles || profiles.length === 0) {
+    const { data: rawProfiles, error } = await profQuery;
+    const profiles = (rawProfiles || []).filter((p) => !isArchivedSection(p.section));
+    if (error || profiles.length === 0) {
       return { criticalCount: 0, watchlistCount: 0, masteringCount: 0, totalEnrolled: 0, pupils: [] };
     }
 
@@ -1996,7 +2004,11 @@ export async function fetchClassroomActivityFeed(
     if (studentErr || !rawStudents || rawStudents.length === 0) return [];
 
     const students = rawStudents.filter(
-      (s) => s.section && s.section !== "Unassigned" && s.section.toLowerCase() !== "unassigned"
+      (s) =>
+        s.section &&
+        s.section !== "Unassigned" &&
+        s.section.toLowerCase() !== "unassigned" &&
+        !isArchivedSection(s.section)
     );
     if (students.length === 0) return [];
 

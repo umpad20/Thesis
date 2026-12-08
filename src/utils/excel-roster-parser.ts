@@ -6,37 +6,114 @@ export interface ParsedRosterStudent {
   email: string;
 }
 
+const COMPOUND_SURNAME_PREFIXES = new Set([
+  "de",
+  "del",
+  "dela",
+  "delos",
+  "los",
+  "las",
+  "la",
+  "san",
+  "santa",
+  "santo",
+  "sta",
+  "sto",
+  "mc",
+  "mac",
+  "van",
+  "von",
+]);
+
 /**
- * Normalizes name formatting:
- * Converts "DELA CRUZ, JUAN M." -> "Juan Dela Cruz"
- * Or keeps standard "Juan Dela Cruz" intact with clean capitalization.
+ * Repairs common UTF-8/Windows-1252 mojibake for Spanish/Filipino characters (especially ñ/Ñ)
+ * and normalizes to composed Unicode (NFC).
+ */
+export function normalizeUnicodeText(raw: string): string {
+  if (!raw) return "";
+  return raw
+    .replace(/Ã±/g, "ñ")
+    .replace(/Ã‘/g, "Ñ")
+    .replace(/Ã¡/g, "á")
+    .replace(/Ã©/g, "é")
+    .replace(/Ã­/g, "í")
+    .replace(/Ã³/g, "ó")
+    .replace(/Ãº/g, "ú")
+    .replace(/Ã/g, "Á")
+    .replace(/Ã‰/g, "É")
+    .replace(/Ã/g, "Í")
+    .replace(/Ã“/g, "Ó")
+    .replace(/Ãš/g, "Ú")
+    .normalize("NFC")
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Strips diacritics (e.g. ñ -> n, Ñ -> N, é -> e) for ASCII-safe emails and accent-insensitive search.
+ */
+export function stripDiacritics(raw: string): string {
+  return normalizeUnicodeText(raw)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+/**
+ * Locale-aware alphabetical comparator that handles Filipino/Spanish names including "ñ"/"Ñ" cleanly.
+ */
+export function compareNamesAlphabetical(a: string, b: string): number {
+  const cleanA = normalizeUnicodeText(a || "");
+  const cleanB = normalizeUnicodeText(b || "");
+  return cleanA.localeCompare(cleanB, "en", {
+    sensitivity: "base",
+    numeric: true,
+  });
+}
+
+function toTitleCase(str: string): string {
+  return normalizeUnicodeText(str)
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) =>
+      word
+        .split("-")
+        .map((part) => {
+          if (!part) return "";
+          const chars = Array.from(part);
+          return chars[0].toLocaleUpperCase("es-ES") + chars.slice(1).join("");
+        })
+        .join("-")
+    )
+    .join(" ");
+}
+
+/**
+ * Normalizes name formatting while preserving "ñ"/"Ñ" and 2nd names:
+ * - "PEÑA, JUAN CARLOS M."   -> "Juan Carlos Peña"
+ * - "DELA CRUZ, NIÑA MARIE"  -> "Niña Marie Dela Cruz"
+ * - "Juan Carlos Peña"       -> "Juan Carlos Peña"
  */
 export function normalizeStudentName(raw: string): string {
   if (!raw) return "";
-  const trimmed = raw.trim();
+  const trimmed = normalizeUnicodeText(raw);
+  if (!trimmed) return "";
 
-  // If formatted as "LASTNAME, FIRSTNAME [MIDDLE]"
+  // If formatted as "LASTNAME, FIRSTNAME [SECONDNAME] [MIDDLE INITIAL]"
   if (trimmed.includes(",")) {
-    const parts = trimmed.split(",").map((p) => p.trim());
+    const parts = trimmed.split(",").map((p) => p.trim()).filter(Boolean);
     const lastName = parts[0] || "";
-    let firstName = parts[1] || "";
-    
-    // Strip trailing single-letter middle initials if present
-    firstName = firstName.replace(/\s+[a-zA-Z]\.?$/, "").trim();
+    let givenNames = parts.slice(1).join(" ").trim();
 
-    const formatted = `${firstName} ${lastName}`.trim();
+    // Strip trailing single-letter middle initial (e.g. "M." or "Ñ.") while keeping full 2nd names intact
+    givenNames = givenNames.replace(/\s+\p{L}\.?$/u, "").trim();
+
+    const formatted = `${givenNames} ${lastName}`.trim();
     return toTitleCase(formatted);
   }
 
   return toTitleCase(trimmed);
-}
-
-function toTitleCase(str: string): string {
-  return str
-    .toLowerCase()
-    .split(/\s+/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
 }
 
 /**
@@ -44,7 +121,7 @@ function toTitleCase(str: string): string {
  */
 export function normalizeGender(raw: string): "Female" | "Male" {
   if (!raw) return "Female";
-  const clean = raw.trim().toLowerCase();
+  const clean = normalizeUnicodeText(raw).toLowerCase();
   if (
     clean === "m" ||
     clean === "male" ||
@@ -58,34 +135,171 @@ export function normalizeGender(raw: string): "Female" | "Male" {
 }
 
 /**
- * Generates a clean, simple student login email ending in @gmail.com
- * Easy for elementary Grade 3 students to type!
- * Examples:
- *   "Juan Dela Cruz" -> "juan.delacruz@gmail.com"
- *   "Juanito Santos" -> "juanito.santos@gmail.com"
- *   "Maria Santos"   -> "maria.santos@gmail.com"
+ * Generates a clean, valid student login email ending in @gmail.com.
+ * - Transliterates "ñ"/"Ñ" -> "n" (and other accents) so email auth always succeeds
+ * - Supports 2nd names AND compound Filipino surnames cleanly:
+ *   "Juan Dela Cruz"         -> "juan.delacruz@gmail.com"
+ *   "Juan Carlos Dela Cruz"  -> "juan.carlos.delacruz@gmail.com"
+ *   "Niña Marie Peña"        -> "nina.marie.pena@gmail.com"
+ *   "Niño Muñoz"             -> "nino.munoz@gmail.com"
  */
 export function generateStudentEmail(fullName: string): string {
-  const parts = fullName.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "";
-  if (parts.length === 1) return `${parts[0]}@gmail.com`;
+  const asciiName = stripDiacritics(fullName).toLowerCase();
+  const rawParts = asciiName
+    .split(/\s+/)
+    .map((p) => p.replace(/[^a-z0-9]/g, ""))
+    .filter(Boolean);
 
-  const firstName = parts[0].replace(/[^a-z0-9]/g, "");
-  const lastName = parts.slice(1).join("").replace(/[^a-z0-9]/g, "");
-  return `${firstName}.${lastName}@gmail.com`;
+  if (rawParts.length === 0) return "";
+  if (rawParts.length === 1) return `${rawParts[0]}@gmail.com`;
+
+  // Exclude standalone single-letter middle initials (when there are 3+ tokens)
+  const parts =
+    rawParts.length >= 3
+      ? rawParts.filter((token, idx) => idx === 0 || idx === rawParts.length - 1 || token.length > 1)
+      : rawParts;
+
+  if (parts.length <= 2) {
+    return `${parts.join(".")}@gmail.com`;
+  }
+
+  // Detect compound surname prefixes before the last token (e.g. "dela cruz", "de los reyes", "san jose")
+  let surnameStart = parts.length - 1;
+  while (surnameStart > 1 && COMPOUND_SURNAME_PREFIXES.has(parts[surnameStart - 1])) {
+    surnameStart--;
+  }
+
+  const givenTokens = parts.slice(0, surnameStart);
+  const surnameToken = parts.slice(surnameStart).join("");
+
+  return `${[...givenTokens, surnameToken].join(".")}@gmail.com`;
+}
+
+function cleanHeaderKey(key: string): string {
+  return stripDiacritics(String(key || ""))
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isFullNameHeader(h: string): boolean {
+  return (
+    h === "student full name" ||
+    h === "full name" ||
+    h === "fullname" ||
+    h === "student name" ||
+    h === "learner name" ||
+    h === "learners name" ||
+    h === "name of learner" ||
+    h === "pupil name" ||
+    h === "name" ||
+    h === "pangalan"
+  );
+}
+
+function isFirstNameHeader(h: string): boolean {
+  return (
+    h === "first name" ||
+    h === "firstname" ||
+    h === "first" ||
+    h === "1st name" ||
+    h === "given name" ||
+    h === "fname"
+  );
+}
+
+function isSecondNameHeader(h: string): boolean {
+  return (
+    h === "second name" ||
+    h === "secondname" ||
+    h === "second" ||
+    h === "2nd name" ||
+    h === "2ndname" ||
+    h === "other name" ||
+    h === "second given name"
+  );
+}
+
+function isMiddleNameHeader(h: string): boolean {
+  return (
+    h === "middle name" ||
+    h === "middlename" ||
+    h === "middle" ||
+    h === "middle initial" ||
+    h === "m i" ||
+    h === "mi" ||
+    h === "mname"
+  );
+}
+
+function isLastNameHeader(h: string): boolean {
+  return (
+    h === "last name" ||
+    h === "lastname" ||
+    h === "last" ||
+    h === "surname" ||
+    h === "family name" ||
+    h === "lname" ||
+    h === "apelyido"
+  );
+}
+
+function isSuffixHeader(h: string): boolean {
+  return h === "suffix" || h === "ext" || h === "extension" || h === "name extension";
+}
+
+function isGenderHeader(h: string): boolean {
+  return (
+    h === "gender" ||
+    h === "sex" ||
+    h === "sex m f" ||
+    h === "kasarian" ||
+    h === "m f"
+  );
+}
+
+function isRecognizedHeader(h: string): boolean {
+  return (
+    isFullNameHeader(h) ||
+    isFirstNameHeader(h) ||
+    isSecondNameHeader(h) ||
+    isMiddleNameHeader(h) ||
+    isLastNameHeader(h) ||
+    isGenderHeader(h)
+  );
+}
+
+/**
+ * Decodes CSV bytes safely: tries strict UTF-8 first, then falls back to Windows-1252
+ * (standard Excel CSV encoding on Windows, where ñ = 0xF1 and Ñ = 0xD1).
+ */
+function decodeCsvBuffer(arrayBuffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(arrayBuffer);
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder("windows-1252").decode(bytes);
+  }
 }
 
 /**
  * Parses an Excel (.xlsx, .xls) or CSV (.csv) file into student roster rows.
- * STRICT SECURITY: Never looks for, parses, or records LRNs or passwords.
- * Only extracts Student Name and Gender.
+ * - Preserves "ñ"/"Ñ" across UTF-8 and Windows-1252 Excel exports
+ * - Supports both combined Full Name columns AND separate First Name / 2nd Name / Middle Name / Last Name columns
+ * - Auto-detects header rows even if title/school banner rows appear at the top of the sheet
+ * - STRICT SECURITY: Never looks for, parses, or records LRNs or passwords.
  */
 export async function parseStudentRosterFile(
   file: File,
-  targetSection: string
+  _targetSection: string
 ): Promise<ParsedRosterStudent[]> {
   const arrayBuffer = await file.arrayBuffer();
-  const workbook = XLSX.read(arrayBuffer, { type: "array" });
+  const isCsv = file.name.toLowerCase().endsWith(".csv");
+
+  const workbook = isCsv
+    ? XLSX.read(decodeCsvBuffer(arrayBuffer), { type: "string" })
+    : XLSX.read(arrayBuffer, { type: "array", codepage: 1252 });
 
   const firstSheetName = workbook.SheetNames[0];
   if (!firstSheetName) {
@@ -93,53 +307,106 @@ export async function parseStudentRosterFile(
   }
 
   const worksheet = workbook.Sheets[firstSheetName];
-  const rawJson: Record<string, unknown>[] = XLSX.utils.sheet_to_json(worksheet, {
+  const matrix = XLSX.utils.sheet_to_json<unknown[]>(worksheet, {
+    header: 1,
     defval: "",
     raw: false,
   });
 
-  if (!rawJson || rawJson.length === 0) {
+  if (!matrix || matrix.length === 0) {
     throw new Error("No data found in the uploaded spreadsheet.");
   }
 
+  // Scan top 15 rows to locate the actual header row (supports sheets with school/section titles above table)
+  let headerRowIdx = 0;
+  let bestScore = -1;
+  const maxScan = Math.min(matrix.length, 15);
+  for (let r = 0; r < maxScan; r++) {
+    const row = Array.isArray(matrix[r]) ? matrix[r] : [];
+    const score = row.reduce<number>(
+      (acc, cell) => acc + (isRecognizedHeader(cleanHeaderKey(String(cell ?? ""))) ? 1 : 0),
+      0
+    );
+    if (score > bestScore && score > 0) {
+      bestScore = score;
+      headerRowIdx = r;
+    }
+  }
+
+  const headerCells = (Array.isArray(matrix[headerRowIdx]) ? matrix[headerRowIdx] : []).map((c) =>
+    cleanHeaderKey(String(c ?? ""))
+  );
+
+  const colIdx = {
+    fullName: headerCells.findIndex(isFullNameHeader),
+    firstName: headerCells.findIndex(isFirstNameHeader),
+    secondName: headerCells.findIndex(isSecondNameHeader),
+    middleName: headerCells.findIndex(isMiddleNameHeader),
+    lastName: headerCells.findIndex(isLastNameHeader),
+    suffix: headerCells.findIndex(isSuffixHeader),
+    gender: headerCells.findIndex(isGenderHeader),
+  };
+
   const results: ParsedRosterStudent[] = [];
 
-  for (const row of rawJson) {
-    // 1. Identify Name column
-    let rawName = "";
-    for (const [key, val] of Object.entries(row)) {
-      const cleanKey = key.trim().toLowerCase();
-      if (
-        cleanKey === "student full name" ||
-        cleanKey === "full name" ||
-        cleanKey === "student name" ||
-        cleanKey === "name" ||
-        cleanKey === "learner name" ||
-        cleanKey === "pangalan"
-      ) {
-        rawName = String(val).trim();
-        break;
+  for (let r = headerRowIdx + 1; r < matrix.length; r++) {
+    const row = Array.isArray(matrix[r]) ? matrix[r] : [];
+    const cellText = (idx: number) =>
+      idx >= 0 && idx < row.length ? normalizeUnicodeText(String(row[idx] ?? "")) : "";
+
+    let rawCombinedName = "";
+
+    const hasSeparateParts =
+      colIdx.firstName >= 0 || colIdx.secondName >= 0 || colIdx.lastName >= 0;
+
+    if (hasSeparateParts) {
+      const first = cellText(colIdx.firstName);
+      const second = cellText(colIdx.secondName);
+      const middle = cellText(colIdx.middleName);
+      const last = cellText(colIdx.lastName);
+      const suffix = cellText(colIdx.suffix);
+
+      // Keep full 2nd name; omit bare single-letter middle initial if both first + last exist
+      const middlePart =
+        middle && middle.replace(/\./g, "").length > 1 ? middle : "";
+
+      const assembled = [first, second, middlePart, last, suffix]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+
+      if (assembled) {
+        rawCombinedName = assembled;
+      } else if (colIdx.fullName >= 0) {
+        rawCombinedName = cellText(colIdx.fullName);
       }
+    } else if (colIdx.fullName >= 0) {
+      rawCombinedName = cellText(colIdx.fullName);
     }
 
-    // 2. Identify Gender column
-    let rawGender = "";
-    for (const [key, val] of Object.entries(row)) {
-      const cleanKey = key.trim().toLowerCase();
-      if (
-        cleanKey === "gender" ||
-        cleanKey === "sex" ||
-        cleanKey === "kasarian" ||
-        cleanKey === "m/f"
-      ) {
-        rawGender = String(val).trim();
-        break;
+    // If a sheet has BOTH a "Name" column (containing first name) and a "2nd Name" column (without "First Name")
+    if (
+      colIdx.fullName >= 0 &&
+      colIdx.firstName < 0 &&
+      colIdx.secondName >= 0
+    ) {
+      const baseName = cellText(colIdx.fullName);
+      const second = cellText(colIdx.secondName);
+      const last = cellText(colIdx.lastName);
+      const pieces = [baseName];
+      if (second && !baseName.toLowerCase().includes(second.toLowerCase())) {
+        pieces.push(second);
       }
+      if (last && !baseName.toLowerCase().includes(last.toLowerCase())) {
+        pieces.push(last);
+      }
+      rawCombinedName = pieces.filter(Boolean).join(" ").trim();
     }
 
-    const cleanFullName = normalizeStudentName(rawName);
-    if (!cleanFullName) continue; // Skip empty rows
+    const cleanFullName = normalizeStudentName(rawCombinedName);
+    if (!cleanFullName) continue;
 
+    const rawGender = cellText(colIdx.gender);
     const gender = normalizeGender(rawGender);
     const email = generateStudentEmail(cleanFullName);
 
@@ -154,31 +421,36 @@ export async function parseStudentRosterFile(
 }
 
 /**
- * Generates and downloads a clean 2-student template (.xlsx) for teachers.
+ * Generates and downloads a clean sample template (.xlsx) for teachers,
+ * demonstrating support for 2nd names and "ñ" characters.
  */
 export function downloadSampleRosterExcel() {
   const sampleData = [
     {
-      "Student Full Name": "Juan Dela Cruz",
+      "First Name": "Juan",
+      "2nd Name": "Carlos",
+      "Last Name": "Dela Cruz",
       "Gender": "Male",
     },
     {
-      "Student Full Name": "Maria Santos",
+      "First Name": "Niña",
+      "2nd Name": "Marie",
+      "Last Name": "Peña",
       "Gender": "Female",
     },
   ];
 
   const worksheet = XLSX.utils.json_to_sheet(sampleData);
 
-  // Set column widths for clean readability
   worksheet["!cols"] = [
-    { wch: 25 }, // Student Full Name
-    { wch: 15 }, // Gender
+    { wch: 18 },
+    { wch: 18 },
+    { wch: 20 },
+    { wch: 12 },
   ];
 
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Class Roster");
 
-  // Trigger browser download
   XLSX.writeFile(workbook, "ReadSmart_Student_Roster_Template.xlsx");
 }

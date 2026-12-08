@@ -20,8 +20,10 @@ import {
   Download,
   AlertCircle,
   X,
+  ArrowUpAZ,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EnrollRosterSkeleton } from "@/components/page-skeletons";
 import {
   enrollStudentAccount,
   fetchTeacherSectionsFromSupabase,
@@ -31,6 +33,7 @@ import {
   parseStudentRosterFile,
   downloadSampleRosterExcel,
   generateStudentEmail,
+  compareNamesAlphabetical,
 } from "@/utils/excel-roster-parser";
 import type { StudentEnrollmentInput } from "@/lib/types";
 
@@ -140,6 +143,17 @@ function EnrollPupilsForm() {
     setImportNotification(null);
   };
 
+  const handleSortRowsAlphabetical = () => {
+    setPupilRows((prev) =>
+      [...prev].sort((a, b) => {
+        if (!a.fullName.trim() && !b.fullName.trim()) return 0;
+        if (!a.fullName.trim()) return 1;
+        if (!b.fullName.trim()) return -1;
+        return compareNamesAlphabetical(a.fullName, b.fullName);
+      })
+    );
+  };
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isImporting, setIsImporting] = useState(false);
   const [importNotification, setImportNotification] = useState<{
@@ -159,7 +173,7 @@ function EnrollPupilsForm() {
 
       if (parsedStudents.length === 0) {
         setImportNotification({
-          text: `No student names found in "${file.name}". Please ensure the file has a "Student Full Name" column.`,
+          text: `No student names found in "${file.name}". Please ensure the file has a "Student Full Name" column or "First Name" / "2nd Name" / "Last Name" columns.`,
           type: "error",
         });
         setIsImporting(false);
@@ -488,6 +502,15 @@ function EnrollPupilsForm() {
 
                 <button
                   type="button"
+                  onClick={handleSortRowsAlphabetical}
+                  className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 hover:text-blue-700 hover:border-blue-200 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
+                  title="Sort pupil rows alphabetically (A–Z)"
+                >
+                  <ArrowUpAZ className="w-3.5 h-3.5 text-blue-600" />
+                  <span>Sort A–Z</span>
+                </button>
+                <button
+                  type="button"
                   onClick={handleAddPupilRow}
                   className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
                 >
@@ -576,7 +599,7 @@ function EnrollPupilsForm() {
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Juanito Santos"
+                        placeholder="e.g. Juan Carlos Peña"
                         value={row.fullName}
                         onChange={(e) => handleRowFieldChange(row.id, "fullName", e.target.value)}
                         className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
@@ -600,7 +623,7 @@ function EnrollPupilsForm() {
                       <input
                         type="email"
                         required
-                        placeholder="e.g. juanito.santos@gmail.com"
+                        placeholder="e.g. juan.carlos.pena@gmail.com"
                         value={row.email}
                         onChange={(e) => handleRowFieldChange(row.id, "email", e.target.value)}
                         className="w-full h-10 bg-white border border-slate-200 rounded-lg px-3.5 text-sm font-mono font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all"
@@ -660,7 +683,7 @@ function EnrollPupilsForm() {
                         <input
                           type="text"
                           required
-                          placeholder="e.g. Juanito Santos"
+                          placeholder="e.g. Juan Carlos Peña"
                           value={row.fullName}
                           onChange={(e) => handleRowFieldChange(row.id, "fullName", e.target.value)}
                           className="w-full h-9 bg-white border border-slate-200 rounded-lg px-3 text-xs"
@@ -684,7 +707,7 @@ function EnrollPupilsForm() {
                         <input
                           type="email"
                           required
-                          placeholder="e.g. juanito.santos@gmail.com"
+                          placeholder="e.g. juan.carlos.pena@gmail.com"
                           value={row.email}
                           onChange={(e) => handleRowFieldChange(row.id, "email", e.target.value)}
                           className="w-full h-9 bg-white border border-slate-200 rounded-lg px-3 text-xs font-mono placeholder:text-slate-400"
@@ -759,13 +782,7 @@ function EnrollPupilsForm() {
 
 export default function TeacherEnrollPupilsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex items-center justify-center min-h-[400px]">
-          <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-        </div>
-      }
-    >
+    <Suspense fallback={<EnrollRosterSkeleton />}>
       <EnrollPupilsForm />
     </Suspense>
   );

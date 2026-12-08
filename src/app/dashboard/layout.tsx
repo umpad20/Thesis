@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { DashboardSidebar } from "@/components/dashboard-sidebar";
 import { DashboardHeader } from "@/components/dashboard-header";
 import { StudentMobileNav } from "@/components/mobile-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function DashboardLayout({
   children,
@@ -37,6 +38,9 @@ export default function DashboardLayout({
         >
           {children}
         </main>
+        <div className="fixed bottom-4 right-4 z-50 print:hidden">
+          <ThemeToggle variant="floating" />
+        </div>
       </div>
     );
   }

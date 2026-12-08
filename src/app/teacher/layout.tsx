@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { TeacherSidebar } from "@/components/teacher-sidebar";
 import { TeacherHeader } from "@/components/teacher-header";
 import { TeacherMobileNav } from "@/components/mobile-nav";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export default function TeacherLayout({
   children,
@@ -18,6 +19,9 @@ export default function TeacherLayout({
   if (isStandaloneStudio) {
     return (
       <div className="min-h-screen bg-[#faf8f5] flex flex-col antialiased w-full">
+        <div className="fixed bottom-4 right-4 z-50 print:hidden">
+          <ThemeToggle variant="floating" />
+        </div>
         <main className="flex-1 w-full p-3 sm:p-5 pb-20 md:pb-8">
           {children}
         </main>
@@ -30,6 +34,9 @@ export default function TeacherLayout({
   if (isEnrollPage) {
     return (
       <div className="min-h-screen bg-slate-50/50 flex flex-col antialiased w-full">
+        <div className="fixed top-4 right-4 z-50 print:hidden">
+          <ThemeToggle variant="floating" />
+        </div>
         <main className="flex-1 p-4 sm:p-6 md:p-8 w-full max-w-7xl mx-auto pb-20 md:pb-12">
           {children}
         </main>

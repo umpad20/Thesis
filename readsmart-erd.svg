@@ -1,0 +1,1104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2460" height="1545" viewBox="0 0 2460 1545">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+    <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+  </defs>
+
+  <rect width="2460" height="1545" fill="#F8FAFC" />
+
+  <rect x="0" y="0" width="2460" height="104" fill="url(#bannerGrad)" />
+  <text x="70" y="48" font-size="30" font-weight="800" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.4">ReadSmart Learning Platform — Complete Entity-Relationship Diagram (ERD)</text>
+  <text x="70" y="80" font-size="15.5" font-weight="500" fill="#BFDBFE" font-family="'Segoe UI', Inter, Arial, sans-serif">Grade 3 Gamified Reading Comprehension System · Supabase (PostgreSQL) Relational Schema · Pedro Victorina Calo Elementary School</text>
+
+  
+    <g>
+      <rect x="70" y="195" width="490" height="1190" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" stroke-dasharray="8,5" />
+      <rect x="88" y="182" width="318" height="25" rx="12.5" fill="#1E40AF" />
+      <text x="247" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6" font-family="'Segoe UI', Inter, Arial, sans-serif">1. USERS, ROLES &amp; CLASSROOM</text>
+    </g>
+  
+
+    <g>
+      <rect x="635" y="195" width="500" height="1190" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" stroke-dasharray="8,5" />
+      <rect x="653" y="182" width="318" height="25" rx="12.5" fill="#065F46" />
+      <text x="812" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6" font-family="'Segoe UI', Inter, Arial, sans-serif">2. CURRICULUM &amp; STORY CONTENT</text>
+    </g>
+  
+
+    <g>
+      <rect x="1235" y="195" width="500" height="1190" rx="14" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="8,5" />
+      <rect x="1253" y="182" width="318" height="25" rx="12.5" fill="#92400E" />
+      <text x="1412" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6" font-family="'Segoe UI', Inter, Arial, sans-serif">3. STUDENT PROGRESS &amp; TRACKING</text>
+    </g>
+  
+
+    <g>
+      <rect x="1830" y="195" width="510" height="1190" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5" stroke-dasharray="8,5" />
+      <rect x="1848" y="182" width="318" height="25" rx="12.5" fill="#5B21B6" />
+      <text x="2007" y="199" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6" font-family="'Segoe UI', Inter, Arial, sans-serif">4. GAMIFIED ASSESSMENTS &amp; QUESTIONS</text>
+    </g>
+  
+  
+    <g>
+      <path d="M 90 281 L 42 281 Q 36 281 36 287 L 36 1126 Q 36 1132 42 1132 L 90 1132" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="83" y1="287" x2="83" y2="275" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="77" y1="287" x2="77" y2="275" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="76" y1="1132" x2="90" y2="1139" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="76" y1="1132" x2="90" y2="1125" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="71" cy="1132" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 36 307 L 90 307" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6,4" />
+      <circle cx="36" cy="307" r="3.5" fill="#2563EB" />
+      
+      <line x1="76" y1="307" x2="90" y2="314" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="76" y1="307" x2="90" y2="300" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="71" cy="307" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 36 597 L 90 597" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="36" cy="597" r="3.5" fill="#2563EB" />
+      
+      <line x1="76" y1="597" x2="90" y2="604" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="76" y1="597" x2="90" y2="590" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="71" cy="597" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 36 787 L 90 787" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="36" cy="787" r="3.5" fill="#2563EB" />
+      
+      <line x1="76" y1="787" x2="90" y2="794" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="76" y1="787" x2="90" y2="780" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="71" cy="787" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 540 281 L 578 281 Q 584 281 584 287 L 584 667 Q 584 673 590 673 L 655 673" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="547" y1="275" x2="547" y2="287" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="553" y1="275" x2="553" y2="287" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="641" y1="673" x2="655" y2="680" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="641" y1="673" x2="655" y2="666" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="636" cy="673" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 584 307 L 655 307" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6,4" />
+      <circle cx="584" cy="307" r="3.5" fill="#2563EB" />
+      
+      <line x1="641" y1="307" x2="655" y2="314" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="641" y1="307" x2="655" y2="300" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="636" cy="307" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 498 230 L 498 162 Q 498 156 504 156 L 1189 156 Q 1195 156 1195 162 L 1195 1216 Q 1195 1222 1201 1222 L 1255 1222" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="492" y1="223" x2="504" y2="223" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="492" y1="217" x2="504" y2="217" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="1241" y1="1222" x2="1255" y2="1229" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="1222" x2="1255" y2="1215" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="1222" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1195 307 L 1255 307" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="1195" cy="307" r="3.5" fill="#2563EB" />
+      
+      <line x1="1241" y1="307" x2="1255" y2="314" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="307" x2="1255" y2="300" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="307" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1195 617 L 1255 617" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="1195" cy="617" r="3.5" fill="#2563EB" />
+      
+      <line x1="1241" y1="617" x2="1255" y2="624" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="617" x2="1255" y2="610" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="617" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1195 918 L 1255 918" fill="none" stroke="#2563EB" stroke-width="2" stroke-linejoin="round" />
+      <circle cx="1195" cy="918" r="3.5" fill="#2563EB" />
+      
+      <line x1="1241" y1="918" x2="1255" y2="925" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="918" x2="1255" y2="911" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="918" r="4.5" stroke="#2563EB" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 885 538 L 885 570" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="891" y1="545" x2="879" y2="545" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="891" y1="551" x2="879" y2="551" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="885" y1="556" x2="878" y2="570" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="885" y1="556" x2="892" y2="570" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="885" cy="551" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 885 878 L 885 910" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="891" y1="885" x2="879" y2="885" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="891" y1="891" x2="879" y2="891" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="885" y1="896" x2="878" y2="910" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="885" y1="896" x2="892" y2="910" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="885" cy="891" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 655 621 L 620 621 Q 614 621 614 627 L 614 1216 Q 614 1222 620 1222 L 655 1222" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="648" y1="627" x2="648" y2="615" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="642" y1="627" x2="642" y2="615" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="641" y1="1222" x2="655" y2="1229" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="641" y1="1222" x2="655" y2="1215" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="636" cy="1222" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1115 281 L 1154 281 Q 1160 281 1160 287 L 1160 327 Q 1160 333 1166 333 L 1255 333" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="1122" y1="275" x2="1122" y2="287" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1128" y1="275" x2="1128" y2="287" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="1241" y1="333" x2="1255" y2="340" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="333" x2="1255" y2="326" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="333" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1115 621 L 1154 621 Q 1160 621 1160 627 L 1160 637 Q 1160 643 1166 643 L 1255 643" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="1122" y1="615" x2="1122" y2="627" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1128" y1="615" x2="1128" y2="627" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="1241" y1="643" x2="1255" y2="650" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="643" x2="1255" y2="636" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="643" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1160 621 L 1160 514 Q 1160 508 1166 508 L 1768 508 Q 1774 508 1774 502 L 1774 313 Q 1774 307 1780 307 L 1850 307" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6,4" />
+      <circle cx="1160" cy="621" r="3.5" fill="#059669" />
+      
+      <line x1="1836" y1="307" x2="1850" y2="314" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1836" y1="307" x2="1850" y2="300" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1831" cy="307" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1115 1196 L 1154 1196 Q 1160 1196 1160 1202 L 1160 1242 Q 1160 1248 1166 1248 L 1255 1248" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="1122" y1="1190" x2="1122" y2="1202" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1128" y1="1190" x2="1128" y2="1202" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="1241" y1="1248" x2="1255" y2="1255" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1241" y1="1248" x2="1255" y2="1241" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1236" cy="1248" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1073 230 L 1073 140 Q 1073 134 1079 134 L 2386 134 Q 2392 134 2392 140 L 2392 327 Q 2392 333 2386 333 L 2320 333" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6,4" />
+      
+      <line x1="1067" y1="223" x2="1079" y2="223" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1073" cy="215" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="2334" y1="333" x2="2320" y2="326" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2334" y1="333" x2="2320" y2="340" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="2339" cy="333" r="4.5" stroke="#059669" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 2085 460 L 2085 505" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="2091" y1="467" x2="2079" y2="467" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2091" y1="473" x2="2079" y2="473" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="2085" y1="491" x2="2078" y2="505" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2085" y1="491" x2="2092" y2="505" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2079" y1="490" x2="2091" y2="490" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 2085 761 L 2085 810" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="2091" y1="768" x2="2079" y2="768" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2091" y1="774" x2="2079" y2="774" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="2085" y1="796" x2="2078" y2="810" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2085" y1="796" x2="2092" y2="810" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2079" y1="795" x2="2091" y2="795" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 2085 1014 L 2085 1065" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6,4" />
+      
+      <line x1="2091" y1="1021" x2="2079" y2="1021" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="2085" cy="1029" r="4.5" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="2085" y1="1051" x2="2078" y2="1065" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2085" y1="1051" x2="2092" y2="1065" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="2085" cy="1046" r="4.5" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 2320 556 L 2364 556 Q 2370 556 2370 562 L 2370 1162 Q 2370 1168 2364 1168 L 2320 1168" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="2327" y1="550" x2="2327" y2="562" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2333" y1="550" x2="2333" y2="562" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="2334" y1="1168" x2="2320" y2="1161" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="2334" y1="1168" x2="2320" y2="1175" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="2339" cy="1168" r="4.5" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1850 281 L 1802 281 Q 1796 281 1796 287 L 1796 886 Q 1796 892 1790 892 L 1715 892" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="1843" y1="287" x2="1843" y2="275" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1837" y1="287" x2="1837" y2="275" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="1729" y1="892" x2="1715" y2="885" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1729" y1="892" x2="1715" y2="899" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+<circle cx="1734" cy="892" r="4.5" stroke="#7C3AED" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+
+    <g>
+      <path d="M 1715 866 L 1768 866 Q 1774 866 1774 872 L 1774 1136 Q 1774 1142 1780 1142 L 1850 1142" fill="none" stroke="#D97706" stroke-width="2" stroke-linejoin="round" />
+      
+      <line x1="1722" y1="860" x2="1722" y2="872" stroke="#D97706" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1728" y1="860" x2="1728" y2="872" stroke="#D97706" stroke-width="2" fill="white" stroke-linecap="round" />
+      <line x1="1836" y1="1142" x2="1850" y2="1149" stroke="#D97706" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1836" y1="1142" x2="1850" y2="1135" stroke="#D97706" stroke-width="2" fill="white" stroke-linecap="round" />
+<line x1="1835" y1="1148" x2="1835" y2="1136" stroke="#D97706" stroke-width="2" fill="white" stroke-linecap="round" />
+    </g>
+  
+  
+    <g filter="url(#cardShadow)">
+      <rect x="90" y="230" width="450" height="256" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
+      <path d="M 100 230 H 530 Q 540 230 540 240 V 268 H 90 V 240 Q 90 230 100 230 Z" fill="#1E40AF" />
+      <text x="104" y="254" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">profiles</text>
+      
+      
+      <rect x="100" y="272" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="114" y="284.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="138" y="285" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">id</text>
+      <text x="528" y="285" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      <rect x="91" y="294" width="448" height="26" fill="#F8FAFC" />
+      <rect x="100" y="298" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="114" y="310.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="138" y="311" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">teacher_id</text>
+      <text x="528" y="311" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID (self)</text>
+    
+      
+      
+      <text x="138" y="337" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">email</text>
+      <text x="528" y="337" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(255)</text>
+    
+      <rect x="91" y="346" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="363" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">full_name</text>
+      <text x="528" y="363" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(150)</text>
+    
+      
+      
+      <text x="138" y="389" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">role</text>
+      <text x="528" y="389" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(20)</text>
+    
+      <rect x="91" y="398" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="415" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">section</text>
+      <text x="528" y="415" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+      
+      
+      <text x="138" y="441" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">avatar</text>
+      <text x="528" y="441" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(50)</text>
+    
+      <rect x="91" y="450" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="467" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at / updated_at</text>
+      <text x="528" y="467" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="90" y="520" width="450" height="152" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
+      <path d="M 100 520 H 530 Q 540 520 540 530 V 558 H 90 V 530 Q 90 520 100 520 Z" fill="#1E40AF" />
+      <text x="104" y="544" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">teacher_sections</text>
+      
+      
+      <rect x="100" y="562" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="114" y="574.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="138" y="575" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">section_id</text>
+      <text x="528" y="575" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="91" y="584" width="448" height="26" fill="#F8FAFC" />
+      <rect x="100" y="588" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="114" y="600.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="138" y="601" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">teacher_id</text>
+      <text x="528" y="601" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      
+      <rect x="100" y="614" width="28" height="18" rx="4" fill="#FCE7F3" stroke="#EC4899" stroke-width="1" />
+               <text x="114" y="626.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9D174D" font-family="'Segoe UI', Inter, Arial, sans-serif">UK</text>
+      <text x="138" y="627" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">section_name</text>
+      <text x="528" y="627" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+      <rect x="91" y="636" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="653" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at</text>
+      <text x="528" y="653" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="90" y="710" width="450" height="308" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
+      <path d="M 100 710 H 530 Q 540 710 540 720 V 748 H 90 V 720 Q 90 710 100 710 Z" fill="#1E40AF" />
+      <text x="104" y="734" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">student_notifications</text>
+      
+      
+      <rect x="100" y="752" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="114" y="764.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="138" y="765" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">id</text>
+      <text x="528" y="765" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="91" y="774" width="448" height="26" fill="#F8FAFC" />
+      <rect x="100" y="778" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="114" y="790.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="138" y="791" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">student_id</text>
+      <text x="528" y="791" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      
+      <rect x="100" y="804" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="114" y="816.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="138" y="817" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">teacher_id</text>
+      <text x="528" y="817" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      <rect x="91" y="826" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="843" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">teacher_name</text>
+      <text x="528" y="843" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+      
+      
+      <text x="138" y="869" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">title</text>
+      <text x="528" y="869" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(200)</text>
+    
+      <rect x="91" y="878" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="895" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">message</text>
+      <text x="528" y="895" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      
+      
+      <text x="138" y="921" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">type</text>
+      <text x="528" y="921" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(50)</text>
+    
+      <rect x="91" y="930" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="947" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">recommendation</text>
+      <text x="528" y="947" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      
+      
+      <text x="138" y="973" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">is_read</text>
+      <text x="528" y="973" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">BOOLEAN</text>
+    
+      <rect x="91" y="982" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="999" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at</text>
+      <text x="528" y="999" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="90" y="1055" width="450" height="204" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6" />
+      <path d="M 100 1055 H 530 Q 540 1055 540 1065 V 1093 H 90 V 1065 Q 90 1055 100 1055 Z" fill="#1E40AF" />
+      <text x="104" y="1079" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">activity_logs</text>
+      
+      
+      <rect x="100" y="1097" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="114" y="1109.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="138" y="1110" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">log_id</text>
+      <text x="528" y="1110" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="91" y="1119" width="448" height="26" fill="#F8FAFC" />
+      <rect x="100" y="1123" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="114" y="1135.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="138" y="1136" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">user_id</text>
+      <text x="528" y="1136" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      
+      
+      <text x="138" y="1162" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">activity_type</text>
+      <text x="528" y="1162" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(50)</text>
+    
+      <rect x="91" y="1171" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="1188" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">description</text>
+      <text x="528" y="1188" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      
+      
+      <text x="138" y="1214" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">metadata</text>
+      <text x="528" y="1214" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">JSONB</text>
+    
+      <rect x="91" y="1223" width="448" height="26" fill="#F8FAFC" />
+      
+      <text x="138" y="1240" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at</text>
+      <text x="528" y="1240" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="655" y="230" width="460" height="308" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
+      <path d="M 665 230 H 1105 Q 1115 230 1115 240 V 268 H 655 V 240 Q 655 230 665 230 Z" fill="#065F46" />
+      <text x="669" y="254" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">badges</text>
+      
+      
+      <rect x="665" y="272" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="679" y="284.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="703" y="285" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_id</text>
+      <text x="1103" y="285" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="656" y="294" width="458" height="26" fill="#F8FAFC" />
+      <rect x="665" y="298" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="679" y="310.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="703" y="311" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">teacher_id</text>
+      <text x="1103" y="311" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID (null)</text>
+    
+      
+      
+      <text x="703" y="337" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_name</text>
+      <text x="1103" y="337" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+      <rect x="656" y="346" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="363" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_type</text>
+      <text x="1103" y="363" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">star|ribbon|medal</text>
+    
+      
+      
+      <text x="703" y="389" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">medal_type</text>
+      <text x="1103" y="389" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">bronze|silver|gold</text>
+    
+      <rect x="656" y="398" width="458" height="26" fill="#F8FAFC" />
+      <rect x="665" y="402" width="28" height="18" rx="4" fill="#FCE7F3" stroke="#EC4899" stroke-width="1" />
+               <text x="679" y="414.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9D174D" font-family="'Segoe UI', Inter, Arial, sans-serif">UK</text>
+      <text x="703" y="415" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_order</text>
+      <text x="1103" y="415" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="703" y="441" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">required_passing_score</text>
+      <text x="1103" y="441" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      <rect x="656" y="450" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="467" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">xp_reward</text>
+      <text x="1103" y="467" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="703" y="493" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">target_section</text>
+      <text x="1103" y="493" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+      <rect x="656" y="502" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="519" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_icon_url / description</text>
+      <text x="1103" y="519" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="655" y="570" width="460" height="308" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
+      <path d="M 665 570 H 1105 Q 1115 570 1115 580 V 608 H 655 V 580 Q 655 570 665 570 Z" fill="#065F46" />
+      <text x="669" y="594" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">lessons</text>
+      
+      
+      <rect x="665" y="612" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="679" y="624.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="703" y="625" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_id</text>
+      <text x="1103" y="625" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="656" y="634" width="458" height="26" fill="#F8FAFC" />
+      <rect x="665" y="638" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="679" y="650.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="703" y="651" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_id</text>
+      <text x="1103" y="651" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      <rect x="665" y="664" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="679" y="676.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="703" y="677" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">teacher_id</text>
+      <text x="1103" y="677" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      <rect x="656" y="686" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="703" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_title</text>
+      <text x="1103" y="703" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(200)</text>
+    
+      
+      
+      <text x="703" y="729" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_description</text>
+      <text x="1103" y="729" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="656" y="738" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="755" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_order</text>
+      <text x="1103" y="755" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="703" y="781" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">difficulty_level</text>
+      <text x="1103" y="781" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">easy|med|hard</text>
+    
+      <rect x="656" y="790" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="807" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">passing_score</text>
+      <text x="1103" y="807" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="703" y="833" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">status</text>
+      <text x="1103" y="833" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">draft|published</text>
+    
+      <rect x="656" y="842" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="859" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">target_section</text>
+      <text x="1103" y="859" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="655" y="910" width="460" height="204" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
+      <path d="M 665 910 H 1105 Q 1115 910 1115 920 V 948 H 655 V 920 Q 655 910 665 910 Z" fill="#065F46" />
+      <text x="669" y="934" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">lesson_pages</text>
+      
+      
+      <rect x="665" y="952" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="679" y="964.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="703" y="965" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">page_id</text>
+      <text x="1103" y="965" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="656" y="974" width="458" height="26" fill="#F8FAFC" />
+      <rect x="665" y="978" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="679" y="990.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="703" y="991" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_id</text>
+      <text x="1103" y="991" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      <rect x="665" y="1004" width="28" height="18" rx="4" fill="#FCE7F3" stroke="#EC4899" stroke-width="1" />
+               <text x="679" y="1016.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9D174D" font-family="'Segoe UI', Inter, Arial, sans-serif">UK</text>
+      <text x="703" y="1017" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">page_number</text>
+      <text x="1103" y="1017" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      <rect x="656" y="1026" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="1043" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">page_title</text>
+      <text x="1103" y="1043" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(150)</text>
+    
+      
+      
+      <text x="703" y="1069" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">content</text>
+      <text x="1103" y="1069" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="656" y="1078" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="1095" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">image_url / audio_url</text>
+      <text x="1103" y="1095" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="655" y="1145" width="460" height="204" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.6" />
+      <path d="M 665 1145 H 1105 Q 1115 1145 1115 1155 V 1183 H 655 V 1155 Q 655 1145 665 1145 Z" fill="#065F46" />
+      <text x="669" y="1169" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">vocabulary_words</text>
+      
+      
+      <rect x="665" y="1187" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="679" y="1199.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="703" y="1200" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">word_id</text>
+      <text x="1103" y="1200" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="656" y="1209" width="458" height="26" fill="#F8FAFC" />
+      <rect x="665" y="1213" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="679" y="1225.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="703" y="1226" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_id</text>
+      <text x="1103" y="1226" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="703" y="1252" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">word</text>
+      <text x="1103" y="1252" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(100)</text>
+    
+      <rect x="656" y="1261" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="1278" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">definition</text>
+      <text x="1103" y="1278" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      
+      
+      <text x="703" y="1304" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">example_sentence</text>
+      <text x="1103" y="1304" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="656" y="1313" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="703" y="1330" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">audio_url</text>
+      <text x="1103" y="1330" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1255" y="230" width="460" height="256" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" />
+      <path d="M 1265 230 H 1705 Q 1715 230 1715 240 V 268 H 1255 V 240 Q 1255 230 1265 230 Z" fill="#92400E" />
+      <text x="1269" y="254" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">student_badge_progress</text>
+      
+      
+      <rect x="1265" y="272" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1279" y="284.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1303" y="285" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_progress_id</text>
+      <text x="1703" y="285" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1256" y="294" width="458" height="26" fill="#F8FAFC" />
+      <rect x="1265" y="298" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="310.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="311" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">student_id</text>
+      <text x="1703" y="311" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID (UK)</text>
+    
+      
+      <rect x="1265" y="324" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="336.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="337" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_id</text>
+      <text x="1703" y="337" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (UK)</text>
+    
+      <rect x="1256" y="346" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="363" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">status</text>
+      <text x="1703" y="363" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">locked|in_prog|done</text>
+    
+      
+      
+      <text x="1303" y="389" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">completion_percentage</text>
+      <text x="1703" y="389" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (0-100)</text>
+    
+      <rect x="1256" y="398" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="415" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">final_quiz_score</text>
+      <text x="1703" y="415" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">NUMERIC</text>
+    
+      
+      
+      <text x="1303" y="441" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">earned_date</text>
+      <text x="1703" y="441" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+      <rect x="1256" y="450" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="467" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at / updated_at</text>
+      <text x="1703" y="467" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1255" y="540" width="460" height="230" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" />
+      <path d="M 1265 540 H 1705 Q 1715 540 1715 550 V 578 H 1255 V 550 Q 1255 540 1265 540 Z" fill="#92400E" />
+      <text x="1269" y="564" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">student_lesson_progress</text>
+      
+      
+      <rect x="1265" y="582" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1279" y="594.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1303" y="595" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">progress_id</text>
+      <text x="1703" y="595" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1256" y="604" width="458" height="26" fill="#F8FAFC" />
+      <rect x="1265" y="608" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="620.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="621" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">student_id</text>
+      <text x="1703" y="621" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID (UK)</text>
+    
+      
+      <rect x="1265" y="634" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="646.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="647" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_id</text>
+      <text x="1703" y="647" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (UK)</text>
+    
+      <rect x="1256" y="656" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="673" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">progress_percentage</text>
+      <text x="1703" y="673" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (0-100)</text>
+    
+      
+      
+      <text x="1303" y="699" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">status</text>
+      <text x="1703" y="699" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">not_start|in_prog|done</text>
+    
+      <rect x="1256" y="708" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="725" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">highest_quiz_score</text>
+      <text x="1703" y="725" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">NUMERIC</text>
+    
+      
+      
+      <text x="1303" y="751" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">last_accessed</text>
+      <text x="1703" y="751" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1255" y="815" width="460" height="282" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" />
+      <path d="M 1265 815 H 1705 Q 1715 815 1715 825 V 853 H 1255 V 825 Q 1255 815 1265 815 Z" fill="#92400E" />
+      <text x="1269" y="839" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">quiz_attempts</text>
+      
+      
+      <rect x="1265" y="857" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1279" y="869.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1303" y="870" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">attempt_id</text>
+      <text x="1703" y="870" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1256" y="879" width="458" height="26" fill="#F8FAFC" />
+      <rect x="1265" y="883" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="895.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="896" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">quiz_id</text>
+      <text x="1703" y="896" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      <rect x="1265" y="909" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="921.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="922" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">student_id</text>
+      <text x="1703" y="922" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID</text>
+    
+      <rect x="1256" y="931" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="948" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">attempt_number</text>
+      <text x="1703" y="948" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="1303" y="974" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">score</text>
+      <text x="1703" y="974" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      <rect x="1256" y="983" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="1000" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">percentage</text>
+      <text x="1703" y="1000" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">DECIMAL(5,2)</text>
+    
+      
+      
+      <text x="1303" y="1026" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">status</text>
+      <text x="1703" y="1026" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">passed|failed|done</text>
+    
+      <rect x="1256" y="1035" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="1052" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">feedback</text>
+      <text x="1703" y="1052" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      
+      
+      <text x="1303" y="1078" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">started_at / completed_at</text>
+      <text x="1703" y="1078" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1255" y="1145" width="460" height="178" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" />
+      <path d="M 1265 1145 H 1705 Q 1715 1145 1715 1155 V 1183 H 1255 V 1155 Q 1255 1145 1265 1145 Z" fill="#92400E" />
+      <text x="1269" y="1169" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">student_vocabulary_claims</text>
+      
+      
+      <rect x="1265" y="1187" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1279" y="1199.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1303" y="1200" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">claim_id</text>
+      <text x="1703" y="1200" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1256" y="1209" width="458" height="26" fill="#F8FAFC" />
+      <rect x="1265" y="1213" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="1225.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="1226" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">student_id</text>
+      <text x="1703" y="1226" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">UUID (UK)</text>
+    
+      
+      <rect x="1265" y="1239" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1279" y="1251.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1303" y="1252" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">word_id</text>
+      <text x="1703" y="1252" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (UK)</text>
+    
+      <rect x="1256" y="1261" width="458" height="26" fill="#F8FAFC" />
+      
+      <text x="1303" y="1278" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">xp_earned</text>
+      <text x="1703" y="1278" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (default 5)</text>
+    
+      
+      
+      <text x="1303" y="1304" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">claimed_at</text>
+      <text x="1703" y="1304" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1850" y="230" width="470" height="230" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
+      <path d="M 1860 230 H 2310 Q 2320 230 2320 240 V 268 H 1850 V 240 Q 1850 230 1860 230 Z" fill="#5B21B6" />
+      <text x="1864" y="254" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">quizzes</text>
+      
+      
+      <rect x="1860" y="272" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1874" y="284.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1898" y="285" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">quiz_id</text>
+      <text x="2308" y="285" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1851" y="294" width="468" height="26" fill="#F8FAFC" />
+      <rect x="1860" y="298" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="310.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="311" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">lesson_id</text>
+      <text x="2308" y="311" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (null)</text>
+    
+      
+      <rect x="1860" y="324" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="336.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="337" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">badge_id</text>
+      <text x="2308" y="337" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (null)</text>
+    
+      <rect x="1851" y="346" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="363" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">quiz_type</text>
+      <text x="2308" y="363" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(50)</text>
+    
+      
+      
+      <text x="1898" y="389" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">quiz_title</text>
+      <text x="2308" y="389" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">VARCHAR(200)</text>
+    
+      <rect x="1851" y="398" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="415" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">passing_score</text>
+      <text x="2308" y="415" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (default 70)</text>
+    
+      
+      
+      <text x="1898" y="441" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at</text>
+      <text x="2308" y="441" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1850" y="505" width="470" height="256" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
+      <path d="M 1860 505 H 2310 Q 2320 505 2320 515 V 543 H 1850 V 515 Q 1850 505 1860 505 Z" fill="#5B21B6" />
+      <text x="1864" y="529" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">quiz_questions</text>
+      
+      
+      <rect x="1860" y="547" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1874" y="559.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1898" y="560" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">question_id</text>
+      <text x="2308" y="560" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1851" y="569" width="468" height="26" fill="#F8FAFC" />
+      <rect x="1860" y="573" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="585.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="586" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">quiz_id</text>
+      <text x="2308" y="586" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="1898" y="612" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">question_text</text>
+      <text x="2308" y="612" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="1851" y="621" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="638" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">question_type</text>
+      <text x="2308" y="638" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">mc|check|match|tf</text>
+    
+      
+      
+      <text x="1898" y="664" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">image_url</text>
+      <text x="2308" y="664" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="1851" y="673" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="690" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">points</text>
+      <text x="2308" y="690" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (default 10)</text>
+    
+      
+      
+      <text x="1898" y="716" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">hint / explanation</text>
+      <text x="2308" y="716" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="1851" y="725" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="742" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">created_at</text>
+      <text x="2308" y="742" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TIMESTAMPTZ</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1850" y="810" width="470" height="204" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
+      <path d="M 1860 810 H 2310 Q 2320 810 2320 820 V 848 H 1850 V 820 Q 1850 810 1860 810 Z" fill="#5B21B6" />
+      <text x="1864" y="834" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">question_choices</text>
+      
+      
+      <rect x="1860" y="852" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1874" y="864.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1898" y="865" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">choice_id</text>
+      <text x="2308" y="865" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1851" y="874" width="468" height="26" fill="#F8FAFC" />
+      <rect x="1860" y="878" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="890.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="891" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">question_id</text>
+      <text x="2308" y="891" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      
+      <text x="1898" y="917" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">choice_text</text>
+      <text x="2308" y="917" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="1851" y="926" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="943" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">image_url</text>
+      <text x="2308" y="943" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      
+      
+      <text x="1898" y="969" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">match_target</text>
+      <text x="2308" y="969" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">TEXT</text>
+    
+      <rect x="1851" y="978" width="468" height="26" fill="#F8FAFC" />
+      
+      <text x="1898" y="995" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">is_correct</text>
+      <text x="2308" y="995" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">BOOLEAN</text>
+    
+    </g>
+  
+
+    <g filter="url(#cardShadow)">
+      <rect x="1850" y="1065" width="470" height="178" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.6" />
+      <path d="M 1860 1065 H 2310 Q 2320 1065 2320 1075 V 1103 H 1850 V 1075 Q 1850 1065 1860 1065 Z" fill="#5B21B6" />
+      <text x="1864" y="1089" font-size="14.5" font-weight="700" fill="#FFFFFF" font-family="'Segoe UI', Inter, Arial, sans-serif" letter-spacing="0.3">quiz_answers</text>
+      
+      
+      <rect x="1860" y="1107" width="28" height="18" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+               <text x="1874" y="1119.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+      <text x="1898" y="1120" font-size="13" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">answer_id</text>
+      <text x="2308" y="1120" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">SERIAL</text>
+    
+      <rect x="1851" y="1129" width="468" height="26" fill="#F8FAFC" />
+      <rect x="1860" y="1133" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="1145.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="1146" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">attempt_id</text>
+      <text x="2308" y="1146" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      
+      <rect x="1860" y="1159" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="1171.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="1172" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">question_id</text>
+      <text x="2308" y="1172" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT</text>
+    
+      <rect x="1851" y="1181" width="468" height="26" fill="#F8FAFC" />
+      <rect x="1860" y="1185" width="28" height="18" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+               <text x="1874" y="1197.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+      <text x="1898" y="1198" font-size="13" font-weight="600" fill="#1E3A8A" font-family="'Segoe UI', Inter, Arial, sans-serif">selected_choice_id</text>
+      <text x="2308" y="1198" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">INT (null)</text>
+    
+      
+      
+      <text x="1898" y="1224" font-size="13" font-weight="500" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">is_correct</text>
+      <text x="2308" y="1224" text-anchor="end" font-size="11.5" fill="#64748B" font-family="Consolas, 'Courier New', monospace">BOOLEAN</text>
+    
+    </g>
+  
+  
+  <g>
+    <rect x="70" y="1420" width="2270" height="88" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+    <text x="96" y="1454" font-size="14" font-weight="700" fill="#0F172A" font-family="'Segoe UI', Inter, Arial, sans-serif">ERD NOTATION &amp; LEGEND (CROW'S FOOT)</text>
+    <text x="96" y="1480" font-size="12.5" fill="#475569" font-family="'Segoe UI', Inter, Arial, sans-serif">Database Engine: PostgreSQL (Supabase) · 16 Relational Tables · Role-Based Access Control (Student / Teacher)</text>
+
+    <rect x="880" y="1446" width="32" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1" />
+    <text x="896" y="1460" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E" font-family="'Segoe UI', Inter, Arial, sans-serif">PK</text>
+    <text x="920" y="1460" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Primary Key</text>
+
+    <rect x="1025" y="1446" width="32" height="20" rx="4" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1" />
+    <text x="1041" y="1460" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF" font-family="'Segoe UI', Inter, Arial, sans-serif">FK</text>
+    <text x="1065" y="1460" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Foreign Key</text>
+
+    <rect x="1170" y="1446" width="32" height="20" rx="4" fill="#FCE7F3" stroke="#EC4899" stroke-width="1" />
+    <text x="1186" y="1460" text-anchor="middle" font-size="11" font-weight="700" fill="#9D174D" font-family="'Segoe UI', Inter, Arial, sans-serif">UK</text>
+    <text x="1210" y="1460" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Unique Key</text>
+
+    <g transform="translate(1335, 1456)">
+      <line x1="0" y1="0" x2="36" y2="0" stroke="#334155" stroke-width="2" />
+      <line x1="23" y1="-6" x2="23" y2="6" stroke="#334155" stroke-width="2" />
+      <line x1="29" y1="-6" x2="29" y2="6" stroke="#334155" stroke-width="2" />
+      <text x="46" y="4" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Mandatory One (1)</text>
+    </g>
+
+    <g transform="translate(1545, 1456)">
+      <line x1="0" y1="0" x2="36" y2="0" stroke="#334155" stroke-width="2" />
+      <circle cx="19" cy="0" r="4.5" fill="white" stroke="#334155" stroke-width="2" />
+      <line x1="29" y1="-6" x2="29" y2="6" stroke="#334155" stroke-width="2" />
+      <text x="46" y="4" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Optional One (0..1)</text>
+    </g>
+
+    <g transform="translate(1755, 1456)">
+      <line x1="0" y1="0" x2="36" y2="0" stroke="#334155" stroke-width="2" />
+      <line x1="20" y1="-6" x2="20" y2="6" stroke="#334155" stroke-width="2" />
+      <line x1="22" y1="0" x2="36" y2="-7" stroke="#334155" stroke-width="2" />
+      <line x1="22" y1="0" x2="36" y2="7" stroke="#334155" stroke-width="2" />
+      <text x="46" y="4" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">One or Many (1..*)</text>
+    </g>
+
+    <g transform="translate(1965, 1456)">
+      <line x1="0" y1="0" x2="36" y2="0" stroke="#334155" stroke-width="2" />
+      <circle cx="16" cy="0" r="4.5" fill="white" stroke="#334155" stroke-width="2" />
+      <line x1="22" y1="0" x2="36" y2="-7" stroke="#334155" stroke-width="2" />
+      <line x1="22" y1="0" x2="36" y2="7" stroke="#334155" stroke-width="2" />
+      <text x="46" y="4" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Zero or Many (0..*)</text>
+    </g>
+
+    <g transform="translate(2175, 1456)">
+      <line x1="0" y1="0" x2="34" y2="0" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" />
+      <text x="42" y="4" font-size="12.5" font-weight="600" fill="#334155" font-family="'Segoe UI', Inter, Arial, sans-serif">Optional FK</text>
+    </g>
+  </g>
+
+</svg>

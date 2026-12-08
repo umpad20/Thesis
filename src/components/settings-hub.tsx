@@ -388,7 +388,7 @@ export function SettingsHub({ portal }: SettingsHubProps) {
               />
               <div className="min-w-0">
                 <h3 className="text-sm font-black text-slate-900 truncate">{user?.fullName || "Learner"}</h3>
-                <p className="text-xs text-slate-500 truncate">{user?.email || "student@pvces.edu.ph"}</p>
+                <p className="text-xs text-slate-500 truncate">{user?.email || "student@gmail.com"}</p>
                 <div className="flex items-center gap-2 mt-1.5 text-[11px] font-bold text-blue-600 flex-wrap">
                   <span>🏫 {user?.section && user.section !== "Unassigned" ? user.section : "Grade 3 Learner"}</span>
                   <span>·</span>

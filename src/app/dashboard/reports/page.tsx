@@ -8,6 +8,7 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TableRosterSkeleton } from "@/components/page-skeletons";
 import { fetchClassRosterReports, type TeacherReportRow } from "@/utils/supabase-queries";
 import { getCurrentUser } from "@/utils/auth-helpers";
 
@@ -171,7 +172,7 @@ export default function ReportsPage() {
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-xs text-slate-400">Loading student reports...</div>
+          <TableRosterSkeleton />
         ) : reports.length === 0 ? (
           <div className="py-8 text-center space-y-2">
             <Users className="w-8 h-8 text-slate-300 mx-auto" />

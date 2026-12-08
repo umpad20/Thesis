@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BadgeGraphic } from "@/components/badge-graphic";
+import { VocabularyVaultSkeleton } from "@/components/page-skeletons";
 import {
   fetchAllVocabularyWords,
   fetchLessonsForStudent,
@@ -295,10 +296,7 @@ export default function VocabularyPage() {
 
       {/* ── 3. Words Grouped by Badges ─────────────────────────────────── */}
       {loading ? (
-        <div className="py-24 text-center space-y-3">
-          <div className="w-8 h-8 border-3 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-slate-500 font-semibold">Opening Vocabulary Vault...</p>
-        </div>
+        <VocabularyVaultSkeleton />
       ) : filteredWords.length === 0 ? (
         <div className="dashboard-card p-12 text-center space-y-4">
           <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto border border-amber-200">

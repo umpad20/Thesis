@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BadgeGraphic } from "@/components/badge-graphic";
+import { CurriculumStudioSkeleton } from "@/components/page-skeletons";
 import {
   fetchTeacherSectionsFromSupabase,
   getCurrentUser,
@@ -1001,6 +1002,10 @@ export function BadgeCreationStudio() {
       setIsSaving(false);
     }
   };
+
+  if (loading) {
+    return <CurriculumStudioSkeleton />;
+  }
 
   return (
     <div className="w-full space-y-6 pb-24">

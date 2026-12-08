@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { BadgeGraphic, getBadgeCategoryLabel } from "@/components/badge-graphic";
 import { CertificateModal } from "@/components/certificate-modal";
+import { AchievementsSkeleton } from "@/components/page-skeletons";
 import {
   fetchBadgesFromSupabase,
   fetchStudentBadgeProgress,
@@ -222,6 +223,10 @@ export default function AchievementsPage() {
   const isStage5Passed = badgeProgress.some(
     (p) => Number(p.badge_id) === 5 && p.status === "completed"
   );
+
+  if (loading) {
+    return <AchievementsSkeleton />;
+  }
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">

@@ -38,7 +38,7 @@ import {
   type ClassroomActivityItem,
 } from "@/utils/supabase-queries";
 import { fetchTeacherSectionsFromSupabase, getCurrentUser } from "@/utils/auth-helpers";
-import { TeacherDashboardSkeleton } from "@/components/page-skeletons";
+import { TeacherDashboardSkeleton, CompactListSkeleton } from "@/components/page-skeletons";
 import type { InterventionPupil, LeaderboardEntry, Badge } from "@/lib/types";
 
 const TIER_CONFIG: Record<
@@ -488,6 +488,10 @@ export default function TeacherDashboard() {
       (r.currentBadge && r.currentBadge.toLowerCase().includes(q))
     );
   });
+
+  if (loading && reports.length === 0 && leaderboard.length === 0) {
+    return <TeacherDashboardSkeleton />;
+  }
 
   return (
     <div className="space-y-6">
@@ -981,7 +985,7 @@ export default function TeacherDashboard() {
           </div>
 
           {loading ? (
-            <div className="py-6 text-center text-xs text-slate-400">Loading activity...</div>
+            <CompactListSkeleton rows={4} />
           ) : displayedActivities.length === 0 ? (
             <div className="py-8 text-center text-xs text-slate-400">
               No recent activity recorded for this section.

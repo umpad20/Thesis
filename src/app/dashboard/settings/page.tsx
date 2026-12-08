@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { SettingsHub } from "@/components/settings-hub";
+import { SettingsHubSkeleton } from "@/components/page-skeletons";
 
 export const metadata = {
   title: "Settings · ReadSmart Student",
@@ -8,9 +9,8 @@ export const metadata = {
 
 export default function StudentSettingsPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-400 font-bold animate-pulse">Loading settings...</div>}>
+    <Suspense fallback={<SettingsHubSkeleton />}>
       <SettingsHub portal="student" />
     </Suspense>
   );
 }
-
