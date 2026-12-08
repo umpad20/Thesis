@@ -26,7 +26,15 @@ import {
 } from "@/utils/supabase-queries";
 import { getCurrentUser } from "@/utils/auth-helpers";
 import { soundEffects } from "@/utils/sound-effects";
-import { speakSentenceWithVoice } from "@/utils/voice-settings";
+import {
+  speakSentenceWithVoice,
+  stopVoiceNarration,
+  prefetchSentenceAudio,
+  getVoicePreferences,
+  saveVoicePreferences,
+  type VoiceAccent,
+  type VoiceEngine,
+} from "@/utils/voice-settings";
 import { getSentenceVisualCues } from "@/utils/lesson-visual-data";
 import { LessonReaderSkeleton } from "@/components/page-skeletons";
 import type { Lesson, LessonPage, VocabularyWord, Badge, StudentBadgeProgress, SentenceVisualCue } from "@/lib/types";
@@ -139,6 +147,34 @@ function LessonReaderContent() {
   const [pageFlipDirection, setPageFlipDirection] = useState<"forward" | "backward" | null>(null);
   const [targetSlideIndex, setTargetSlideIndex] = useState<number | null>(null);
   const [showExitModal, setShowExitModal] = useState<boolean>(false);
+  const [voiceAccent, setVoiceAccent] = useState<VoiceAccent>("filipino");
+  const [voiceEngine, setVoiceEngine] = useState<VoiceEngine>("natural");
+
+  useEffect(() => {
+    const syncVoice = () => {
+      const prefs = getVoicePreferences();
+      setVoiceAccent(prefs.accent);
+      setVoiceEngine(prefs.engine);
+    };
+    syncVoice();
+    window.addEventListener("readsmart_voice_changed", syncVoice);
+    return () => window.removeEventListener("readsmart_voice_changed", syncVoice);
+  }, []);
+
+  const handleToggleVoiceAccent = () => {
+    const nextAccent: VoiceAccent = voiceAccent === "filipino" ? "american" : "filipino";
+    saveVoicePreferences({ accent: nextAccent, engine: "natural" });
+    setVoiceAccent(nextAccent);
+    setVoiceEngine("natural");
+
+    // If currently reading aloud, smoothly restart current sentence in the newly selected accent
+    if (isPlayingRef.current) {
+      stopAudio();
+      speechTimeoutRef.current = setTimeout(() => {
+        playSentenceAtIndex(activeSentenceIndex);
+      }, 60);
+    }
+  };
 
   useEffect(() => {
     async function loadLessons() {
@@ -340,9 +376,7 @@ function LessonReaderContent() {
       clearTimeout(speechTimeoutRef.current);
       speechTimeoutRef.current = null;
     }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    stopVoiceNarration();
   };
 
   const playSentenceAtIndex = (index: number) => {
@@ -360,6 +394,11 @@ function LessonReaderContent() {
     isPlayingRef.current = true;
     setIsPlayingAudio(true);
     setActiveSentenceIndex(index);
+
+    // Pre-fetch next sentence silently so playback flows seamlessly with 0ms gap
+    if (index + 1 < sentences.length) {
+      prefetchSentenceAudio(sentences[index + 1]);
+    }
 
     const sentenceToRead = sentences[index];
     speakSentenceWithVoice(
@@ -561,8 +600,37 @@ function LessonReaderContent() {
           </span>
         </div>
 
-        {/* Right: Story Page Progress + Clean Exit Button */}
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+        {/* Right: 1-Click Voice Accent Switch + Story Page Progress + Exit Button */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={handleToggleVoiceAccent}
+            title={
+              voiceAccent === "filipino"
+                ? "Using Filipino Natural AI Voice — click to switch to American Natural"
+                : "Using American Natural AI Voice — click to switch to Filipino Natural"
+            }
+            className={`h-7 sm:h-8 px-2.5 sm:px-3 rounded-xl border text-[11px] sm:text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs shrink-0 ${
+              voiceAccent === "filipino"
+                ? "bg-blue-50 border-blue-200 text-blue-800 hover:bg-blue-100"
+                : "bg-indigo-50 border-indigo-200 text-indigo-800 hover:bg-indigo-100"
+            }`}
+          >
+            <span>{voiceAccent === "filipino" ? "🇵🇭" : "🇺🇸"}</span>
+            <span className="hidden md:inline">
+              {voiceAccent === "filipino"
+                ? voiceEngine === "browser"
+                  ? "PH Classic"
+                  : "Filipino Natural"
+                : voiceEngine === "browser"
+                ? "US Classic"
+                : "American Natural"}
+            </span>
+            <span className="md:hidden">
+              {voiceAccent === "filipino" ? "PH" : "US"}
+            </span>
+          </button>
+
           <div className="flex flex-col items-end gap-0.5">
             <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold text-slate-700">
               <span className="hidden sm:inline text-slate-400">Page</span>
@@ -973,9 +1041,7 @@ function LessonReaderContent() {
               <Button
                 variant="outline"
                 onClick={() => {
-                  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-                    window.speechSynthesis.cancel();
-                  }
+                  stopAudio();
                   setShowExitModal(false);
                   router.push("/dashboard/badges");
                 }}

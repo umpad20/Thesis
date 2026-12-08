@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Volume2, BookOpen, X } from "lucide-react";
 import type { VocabularyWord } from "@/lib/types";
-import { getMatchingVoice, getVoicePreferences } from "@/utils/voice-settings";
+import { speakSentenceWithVoice } from "@/utils/voice-settings";
 
 interface VocabularyPopoverProps {
   wordData: VocabularyWord;
@@ -37,22 +37,10 @@ export function VocabularyPopover({ wordData, displayText }: VocabularyPopoverPr
     };
   }, []);
 
-  // Pronounce word using Web Speech API
+  // Pronounce word using active Natural (Filipino/American) or Browser voice
   const speakWord = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const prefs = getVoicePreferences();
-      const voice = getMatchingVoice(prefs.gender);
-      const utterance = new SpeechSynthesisUtterance(wordData.word);
-      if (voice) {
-        utterance.voice = voice;
-      }
-      utterance.rate = prefs.rate || 0.85; // Slightly slower, clear for Grade 3 pupils
-      utterance.pitch = prefs.pitch || 1.05;
-      utterance.lang = "en-US";
-      window.speechSynthesis.speak(utterance);
-    }
+    speakSentenceWithVoice(wordData.word);
   };
 
   // Calculate viewport-aware fixed coordinates

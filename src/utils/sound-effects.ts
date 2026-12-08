@@ -5,7 +5,7 @@
  * ("Correct! Great job! ✨", "Nice try, keep it up! 💪") with neural voice selection.
  */
 
-import { getMatchingVoice, getVoicePreferences } from "./voice-settings";
+import { getMatchingVoice, getVoicePreferences, speakSentenceWithVoice } from "./voice-settings";
 
 class SoundSynthesizer {
   private ctx: AudioContext | null = null;
@@ -100,27 +100,12 @@ class SoundSynthesizer {
   }
 
   /**
-   * Speak friendly encouragement or vocabulary text aloud using realistic natural voice
+   * Speak friendly encouragement or vocabulary text aloud using active Natural/Browser voice
    */
-  speakText(text: string, pitch = 1.0, rate = 0.88) {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+  speakText(text: string, _pitch = 1.0, _rate = 0.88) {
+    if (typeof window !== "undefined") {
       try {
-        window.speechSynthesis.cancel();
-        if (!this.naturalVoice) {
-          this.initVoiceSelection();
-        }
-
-        const prefs = getVoicePreferences();
-        const activeVoice = getMatchingVoice(prefs.gender) || this.naturalVoice;
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        if (activeVoice) {
-          utterance.voice = activeVoice;
-        }
-        utterance.rate = rate;
-        utterance.pitch = pitch;
-        utterance.lang = "en-US";
-        window.speechSynthesis.speak(utterance);
+        speakSentenceWithVoice(text);
       } catch (e) {
         console.warn("Speech synthesis error:", e);
       }
@@ -131,40 +116,15 @@ class SoundSynthesizer {
    * Pronounce a vocabulary word clearly with a natural human cadence
    */
   speakWord(word: string, exampleSentence?: string) {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    if (typeof window !== "undefined") {
       try {
-        window.speechSynthesis.cancel();
-        if (!this.naturalVoice) {
-          this.initVoiceSelection();
-        }
-
-        const prefs = getVoicePreferences();
-        const activeVoice = getMatchingVoice(prefs.gender) || this.naturalVoice;
-
-        const utterance = new SpeechSynthesisUtterance(word);
-        if (activeVoice) {
-          utterance.voice = activeVoice;
-        }
-        utterance.rate = 0.82; // slightly slower for clear phonetic pronunciation
-        utterance.pitch = prefs.pitch || 1.0;
-        utterance.lang = "en-US";
-
-        if (exampleSentence) {
-          utterance.onend = () => {
+        speakSentenceWithVoice(word, () => {
+          if (exampleSentence) {
             setTimeout(() => {
-              const sentenceUtterance = new SpeechSynthesisUtterance(exampleSentence);
-              if (activeVoice) {
-                sentenceUtterance.voice = activeVoice;
-              }
-              sentenceUtterance.rate = 0.88;
-              sentenceUtterance.pitch = prefs.pitch || 1.0;
-              sentenceUtterance.lang = "en-US";
-              window.speechSynthesis.speak(sentenceUtterance);
-            }, 300);
-          };
-        }
-
-        window.speechSynthesis.speak(utterance);
+              speakSentenceWithVoice(exampleSentence);
+            }, 260);
+          }
+        });
       } catch (e) {
         console.warn("Speech synthesis error:", e);
       }

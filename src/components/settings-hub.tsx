@@ -33,7 +33,11 @@ import {
   getVoicePreferences,
   saveVoicePreferences,
   speakSentenceWithVoice,
+  stopVoiceNarration,
+  getActiveVoiceLabel,
   VoicePreferences,
+  VoiceAccent,
+  VoiceEngine,
 } from "@/utils/voice-settings";
 import { getCurrentUser, signOutUser, updateUserAvatar, UserProfile } from "@/utils/auth-helpers";
 import { StudentAvatar, AVAILABLE_KID_AVATARS } from "@/components/student-avatar";
@@ -86,8 +90,15 @@ export function SettingsHub({ portal }: SettingsHubProps) {
   const handleUpdateGender = (gender: "female" | "male") => {
     const updated = saveVoicePreferences({
       gender,
-      pitch: gender === "female" ? 1.05 : 0.9,
+      pitch: gender === "female" ? 1.02 : 0.96,
     });
+    setVoicePrefs(updated);
+  };
+
+  const handleSelectVoicePreset = (accent: VoiceAccent, engine: VoiceEngine) => {
+    stopVoiceNarration();
+    setIsPlayingPreview(false);
+    const updated = saveVoicePreferences({ accent, engine });
     setVoicePrefs(updated);
   };
 
@@ -104,7 +115,7 @@ export function SettingsHub({ portal }: SettingsHubProps) {
   const handleTestVoice = () => {
     if (typeof window === "undefined") return;
     if (isPlayingPreview) {
-      window.speechSynthesis.cancel();
+      stopVoiceNarration();
       setIsPlayingPreview(false);
       return;
     }
@@ -134,7 +145,7 @@ export function SettingsHub({ portal }: SettingsHubProps) {
     {
       id: "voice" as SettingSection,
       title: "AI Voice & Speech Narrator",
-      subtitle: portal === "teacher" ? `${voicePrefs.gender === "female" ? "👧 Girl Voice" : "👦 Boy Voice"} (${voicePrefs.rate}x speed)` : "",
+      subtitle: portal === "teacher" ? `${getActiveVoiceLabel(voicePrefs)} (${voicePrefs.rate}x speed)` : "",
       icon: Volume2,
       color: "bg-blue-600 text-white",
     },
@@ -196,8 +207,97 @@ export function SettingsHub({ portal }: SettingsHubProps) {
                 )}
               </div>
               <span className="text-xs font-black px-3 py-1 bg-blue-50 text-blue-700 rounded-full border border-blue-100">
-                Story Narrator
+                {getActiveVoiceLabel(voicePrefs)}
               </span>
+            </div>
+
+            {/* 1-Click Voice Style & Accent Preset Switcher */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-black text-slate-800 uppercase tracking-wider block">
+                  One-Click Voice Accent &amp; Natural AI Style
+                </label>
+                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  Auto-Fallback Enabled
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {/* Filipino Natural */}
+                <button
+                  type="button"
+                  onClick={() => handleSelectVoicePreset("filipino", "natural")}
+                  className={`p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer space-y-1 ${
+                    voicePrefs.engine === "natural" && voicePrefs.accent === "filipino"
+                      ? "border-blue-600 bg-blue-50/50 shadow-sm"
+                      : "border-slate-200 bg-white hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-black text-slate-900">
+                      🇵🇭 Filipino Natural
+                    </span>
+                    {voicePrefs.engine === "natural" && voicePrefs.accent === "filipino" && (
+                      <span className="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Warm Philippine English AI narrator ({voicePrefs.gender === "female" ? "Rosa" : "James"} Neural).
+                  </p>
+                </button>
+
+                {/* American Natural */}
+                <button
+                  type="button"
+                  onClick={() => handleSelectVoicePreset("american", "natural")}
+                  className={`p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer space-y-1 ${
+                    voicePrefs.engine === "natural" && voicePrefs.accent === "american"
+                      ? "border-blue-600 bg-blue-50/50 shadow-sm"
+                      : "border-slate-200 bg-white hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-black text-slate-900">
+                      🇺🇸 American Natural
+                    </span>
+                    {voicePrefs.engine === "natural" && voicePrefs.accent === "american" && (
+                      <span className="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Clear American storyteller AI voice ({voicePrefs.gender === "female" ? "Jenny" : "Guy"} Neural).
+                  </p>
+                </button>
+
+                {/* Classic Offline Browser Voice */}
+                <button
+                  type="button"
+                  onClick={() => handleSelectVoicePreset(voicePrefs.accent, "browser")}
+                  className={`p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer space-y-1 ${
+                    voicePrefs.engine === "browser"
+                      ? "border-blue-600 bg-blue-50/50 shadow-sm"
+                      : "border-slate-200 bg-white hover:bg-slate-50"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-black text-slate-900">
+                      💻 Classic Browser
+                    </span>
+                    {voicePrefs.engine === "browser" && (
+                      <span className="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Instant offline device speech synthesis (works with no internet).
+                  </p>
+                </button>
+              </div>
             </div>
 
             {/* Narrator Character Gender Cards */}
